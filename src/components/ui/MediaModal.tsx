@@ -1,7 +1,15 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { useEffect, useRef, useCallback, useState, useSyncExternalStore, ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useCallback,
+  useState,
+  useSyncExternalStore,
+  ReactNode,
+  type CSSProperties,
+} from 'react';
 import { createPortal } from 'react-dom';
 
 const emptySubscribe = () => () => {};
@@ -126,23 +134,23 @@ export default function MediaModal({
             if (e.target === overlayRef.current) handleClose();
           }}
           style={{
-            backgroundColor: 'rgba(3, 5, 9, 0.84)',
-            backdropFilter: 'blur(22px)',
-            WebkitBackdropFilter: 'blur(22px)',
+            backgroundColor: 'rgba(3, 6, 11, 0.72)',
+            backdropFilter: 'blur(28px) saturate(160%)',
+            WebkitBackdropFilter: 'blur(28px) saturate(160%)',
             paddingTop: 'max(1rem, env(safe-area-inset-top))',
             paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
           }}
         >
-          {/* Close button */}
+          {/* Liquid Glass Close button */}
           <button
             type="button"
             onClick={handleClose}
-            className="fixed top-4 right-4 sm:top-6 sm:right-6 z-[10001] w-11 h-11 rounded-full border border-white/15 bg-[#090d14]/85 backdrop-blur-md flex items-center justify-center text-white/70 hover:text-white hover:border-white/35 transition-all duration-200 cursor-pointer"
+            className="liquid-pill fixed top-4 right-4 sm:top-6 sm:right-6 z-[10001] w-11 h-11 rounded-full flex items-center justify-center text-white/80 hover:text-white cursor-pointer"
             style={{ top: 'max(1rem, env(safe-area-inset-top))' }}
             aria-label="Close modal"
           >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d="M1 1l12 12M13 1L1 13" />
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <path d="M2 2l10 10M12 2L2 12" />
             </svg>
           </button>
 
@@ -156,36 +164,55 @@ export default function MediaModal({
             className={`w-full max-w-3xl relative ${medallion ? 'mt-10 sm:mt-14' : ''}`}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Protruding Medallion */}
+            {/* Protruding Crystal Medallion Orb */}
             {medallion && (
               <div
-                className="absolute -top-12 sm:-top-14 left-1/2 -translate-x-1/2 z-[100] shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border bg-[#06090e] p-1.5"
+                className="absolute -top-12 sm:-top-14 left-1/2 -translate-x-1/2 z-[100] shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border bg-[#060a10]/90 backdrop-blur-xl p-1.5"
                 style={{
-                  borderColor: `${color}55`,
-                  boxShadow: `0 0 50px rgba(0, 0, 0, 0.85), 0 0 28px ${color}28`,
+                  borderColor: `${color}66`,
+                  boxShadow: `inset 0 1.5px 0 rgba(255,255,255,0.45), 0 0 50px rgba(0, 0, 0, 0.85), 0 0 34px ${color}38`,
                 }}
               >
-                <div className="w-full h-full rounded-full overflow-hidden bg-white/[0.02]">
+                <div className="relative w-full h-full rounded-full overflow-hidden bg-white/[0.03]">
                   <img src={medallion} alt="" className="w-full h-full object-contain" />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-full"
+                    style={{
+                      background:
+                        'linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 38%, transparent 62%)',
+                    }}
+                  />
                 </div>
               </div>
             )}
 
-            {/* Scrollable Content Container */}
+            {/* Non-scrolling Liquid Glass Outer Shell (keeps Fresnel rim locked while scrolling) */}
             <div
-              className="w-full max-h-[84dvh] overflow-y-auto overscroll-y-contain rounded-2xl sm:rounded-3xl border shadow-[0_24px_80px_rgba(0,0,0,0.75)] relative"
-              style={{
-                borderColor: `${color}2e`,
-                background: `radial-gradient(640px circle at 50% 0%, ${color}14, transparent 52%), linear-gradient(180deg, rgba(12, 16, 22, 0.97) 0%, rgba(8, 11, 16, 0.98) 100%)`,
-              }}
+              className="liquid-rim w-full rounded-3xl sm:rounded-[32px] border overflow-hidden relative"
+              style={
+                {
+                  '--rim-accent': color,
+                  '--rim-accent-2': color,
+                  borderColor: `${color}3d`,
+                  background: `radial-gradient(640px circle at 50% 0%, ${color}20, transparent 52%), linear-gradient(172deg, rgba(16, 22, 33, 0.78) 0%, rgba(8, 12, 19, 0.86) 55%, rgba(6, 9, 15, 0.92) 100%)`,
+                  backdropFilter: 'blur(36px) saturate(195%) contrast(1.04)',
+                  WebkitBackdropFilter: 'blur(36px) saturate(195%) contrast(1.04)',
+                  boxShadow: `inset 0 1.5px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 32px 96px rgba(0, 0, 0, 0.84), 0 0 48px -18px ${color}30`,
+                } as CSSProperties
+              }
             >
-              {/* Top accent hairline */}
+              {/* Top specular meniscus beam */}
               <div
-                className="sticky top-0 left-0 right-0 h-px z-10 pointer-events-none"
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] z-10"
                 style={{
-                  background: `linear-gradient(90deg, transparent, ${color}80, transparent)`,
+                  background: `linear-gradient(90deg, transparent 5%, rgba(255, 255, 255, 0.55) 28%, ${color}cc 52%, transparent 95%)`,
                 }}
               />
+
+              {/* Scrollable Content Interior */}
+              <div className="w-full max-h-[84dvh] overflow-y-auto overscroll-y-contain relative">
 
               <div
                 className={`px-5 sm:px-10 md:px-14 pb-8 sm:pb-12 w-full flex flex-col items-center gap-7 sm:gap-10 ${
@@ -211,7 +238,12 @@ export default function MediaModal({
                           href={link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/90 hover:text-white transition-all font-mono text-[11px] tracking-[0.18em] uppercase border border-white/15 hover:border-white/35"
+                          className="liquid-pill inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-white/95 hover:text-white font-mono text-[11px] tracking-[0.18em] uppercase"
+                          style={{
+                            borderColor: `${color}55`,
+                            background: `linear-gradient(180deg, rgba(255,255,255,0.16) 0%, ${color}24 55%, ${color}10 100%)`,
+                            boxShadow: `inset 0 1px 0 rgba(255,255,255,0.42), 0 10px 26px -10px ${color}55`,
+                          }}
                         >
                           <span>{linkLabel}</span>
                           <span aria-hidden="true">↗</span>
@@ -222,10 +254,9 @@ export default function MediaModal({
                           href={secondaryLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full transition-all font-mono text-[11px] tracking-[0.16em] uppercase border"
+                          className="liquid-pill inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-mono text-[11px] tracking-[0.16em] uppercase"
                           style={{
-                            borderColor: `${color}55`,
-                            backgroundColor: `${color}16`,
+                            borderColor: `${color}4d`,
                             color,
                           }}
                         >
@@ -343,6 +374,7 @@ export default function MediaModal({
                   </div>
                 )}
               </div>
+              </div>
             </div>
           </motion.div>
 
@@ -373,7 +405,7 @@ export default function MediaModal({
                           (activeLightbox - 1 + imageItems.length) % imageItems.length
                         );
                       }}
-                      className="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/20 bg-black/70 text-white hover:bg-white/15 flex items-center justify-center cursor-pointer"
+                      className="liquid-pill fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full text-white flex items-center justify-center cursor-pointer"
                       aria-label="Previous image"
                     >
                       ←
@@ -384,12 +416,12 @@ export default function MediaModal({
                         e.stopPropagation();
                         setLightboxIdx((activeLightbox + 1) % imageItems.length);
                       }}
-                      className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/20 bg-black/70 text-white hover:bg-white/15 flex items-center justify-center cursor-pointer"
+                      className="liquid-pill fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full text-white flex items-center justify-center cursor-pointer"
                       aria-label="Next image"
                     >
                       →
                     </button>
-                    <div className="fixed bottom-5 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full border border-white/15 bg-black/70 font-mono text-xs text-white/75">
+                    <div className="liquid-capsule fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full font-mono text-xs text-white/85">
                       {activeLightbox + 1} / {imageItems.length}
                     </div>
                   </>

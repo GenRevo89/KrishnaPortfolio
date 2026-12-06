@@ -72,13 +72,16 @@ export default function Footer() {
             type="button"
             onClick={cycleQuality}
             title="Click to cycle 3D GPU quality tier"
-            className="font-mono text-[10px] tracking-wider text-center px-3 py-1 rounded-full border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.05] transition-colors cursor-pointer"
-            style={{ color: `${activeWaypoint.accent}bb` }}
+            className="liquid-pill font-mono text-[10px] tracking-wider text-center px-3.5 py-1.5 rounded-full cursor-pointer"
+            style={{
+              color: `${activeWaypoint.accent}e6`,
+              borderColor: `${activeWaypoint.accent}35`,
+            }}
           >
             GRID {telemetry.gridSize}×{telemetry.gridSize} · GEN {telemetry.generation} ·{' '}
             {qualityTier.toUpperCase()}
           </button>
-          <p className="font-mono text-[10px] text-white/20 tracking-wider italic text-center">
+          <p className="font-mono text-[10px] text-white/25 tracking-wider italic text-center">
             Built at the edge of chaos
           </p>
         </div>
@@ -91,7 +94,7 @@ export default function Footer() {
               href={link.href}
               target={link.href.startsWith('mailto:') ? undefined : '_blank'}
               rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-              className="w-11 h-11 rounded-xl border border-white/[0.08] bg-white/[0.02] flex items-center justify-center text-white/45 hover:text-white hover:border-white/25 hover:bg-white/[0.06] transition-all duration-300"
+              className="liquid-pill w-11 h-11 rounded-full flex items-center justify-center text-white/60 hover:text-white"
               aria-label={link.label}
             >
               {link.icon}

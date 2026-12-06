@@ -28,6 +28,8 @@ type ThemedCardStyle = CSSProperties & {
   '--card-shadow'?: string;
   '--card-glow'?: string;
   '--card-ring-hover'?: string;
+  '--rim-accent'?: string;
+  '--rim-accent-2'?: string;
 };
 
 export default function GlassCard({
@@ -55,21 +57,27 @@ export default function GlassCard({
   };
 
   const isThemed = Boolean(themed && accentColor);
-  const secondary = secondaryAccent || accentColor;
+  const effectiveAccent = accentColor || '#3DD8B0';
+  const effectiveSecondary = secondaryAccent || effectiveAccent;
 
-  const themedStyle: ThemedCardStyle | undefined = isThemed
+  const cardStyle: ThemedCardStyle = isThemed
     ? {
-        '--card-bg': `linear-gradient(155deg, ${accentColor}12 0%, rgba(9, 13, 19, 0.76) 46%, ${secondary}0a 100%)`,
-        '--card-bg-hover': `linear-gradient(155deg, ${accentColor}1d 0%, rgba(11, 16, 24, 0.84) 48%, ${secondary}14 100%)`,
-        '--card-border': `${accentColor}30`,
-        '--card-border-hover': `${accentColor}75`,
-        '--card-rim': `${accentColor}26`,
-        '--card-rim-hover': `${accentColor}52`,
-        '--card-shadow': `${accentColor}1c`,
-        '--card-glow': `${accentColor}38`,
-        '--card-ring-hover': `${accentColor}22`,
+        '--card-bg': `linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, ${effectiveAccent}18 22%, rgba(8, 12, 19, 0.56) 58%, ${effectiveSecondary}10 100%)`,
+        '--card-bg-hover': `linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, ${effectiveAccent}26 24%, rgba(10, 15, 24, 0.64) 60%, ${effectiveSecondary}1a 100%)`,
+        '--card-border': `${effectiveAccent}3b`,
+        '--card-border-hover': `${effectiveAccent}85`,
+        '--card-rim': `${effectiveAccent}42`,
+        '--card-rim-hover': `${effectiveAccent}70`,
+        '--card-shadow': `${effectiveAccent}24`,
+        '--card-glow': `${effectiveAccent}45`,
+        '--card-ring-hover': `${effectiveAccent}28`,
+        '--rim-accent': effectiveAccent,
+        '--rim-accent-2': effectiveSecondary,
       }
-    : undefined;
+    : {
+        '--rim-accent': effectiveAccent,
+        '--rim-accent-2': effectiveSecondary,
+      };
 
   return (
     <motion.div
@@ -84,9 +92,9 @@ export default function GlassCard({
       }}
       onMouseMove={handleMouseMove}
       onClick={onClick}
-      style={themedStyle}
+      style={cardStyle}
       className={`
-        group/card relative overflow-hidden rounded-2xl
+        group/card liquid-rim relative overflow-hidden rounded-2xl
         ${compact ? 'p-5 sm:p-6' : 'p-5 sm:p-7 md:p-8'}
         ${isThemed ? 'glass-themed' : flat ? 'glass-card' : 'glass'}
         ${hover ? 'glass-hover' : ''}
@@ -95,53 +103,79 @@ export default function GlassCard({
         ${className}
       `}
     >
-      {/* Brand ambient corner glow for themed cards */}
+      {/* Convex top liquid dome sheen */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 rounded-t-2xl"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 100%)',
+        }}
+      />
+
+      {/* Brand ambient caustic pools for themed cards */}
       {isThemed && (
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -left-24 w-64 h-64 rounded-full blur-3xl opacity-30 group-hover/card:opacity-55 transition-opacity duration-500"
-            style={{ background: accentColor }}
+            className="pointer-events-none absolute -top-24 -left-20 w-64 h-64 rounded-full blur-3xl opacity-30 group-hover/card:opacity-55 transition-opacity duration-500"
+            style={{ background: effectiveAccent }}
           />
           {secondaryAccent && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-28 -right-24 w-56 h-56 rounded-full blur-3xl opacity-20 group-hover/card:opacity-40 transition-opacity duration-500"
+              className="pointer-events-none absolute -bottom-28 -right-24 w-56 h-56 rounded-full blur-3xl opacity-22 group-hover/card:opacity-42 transition-opacity duration-500"
               style={{ background: secondaryAccent }}
             />
           )}
         </>
       )}
 
-      {/* Pointer-tracking radial spotlight (GPU-composited, zero React state) */}
+      {/* Cursor-refracted Fresnel rim illumination */}
       {hover && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-500"
+          className="liquid-edge-glow"
           style={{
-            background: `radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), ${
-              accentColor ? `${accentColor}${isThemed ? '28' : '1c'}` : 'rgba(61, 216, 176, 0.11)'
-            }, transparent 65%)`,
+            background: `radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.78) 0%, ${effectiveAccent}cc 32%, ${effectiveSecondary}66 58%, transparent 78%)`,
           }}
         />
       )}
 
-      {/* Subtle top specular hairline */}
+      {/* Dual-layer pointer-tracking optical reflection + chromatic caustic */}
+      {hover && (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-400"
+            style={{
+              background: `radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), ${effectiveAccent}${
+                isThemed ? '2a' : '1d'
+              }, transparent 66%)`,
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-300"
+            style={{
+              background:
+                'radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 65%)',
+            }}
+          />
+        </>
+      )}
+
+      {/* Curved upper lip specular glint */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute top-0 left-0 right-0 transition-opacity duration-300 ${
-          isThemed ? 'h-[1.5px] opacity-75 group-hover/card:opacity-100' : 'h-px'
+          isThemed ? 'h-[1.5px] opacity-85 group-hover/card:opacity-100' : 'h-px opacity-75 group-hover/card:opacity-100'
         }`}
-        style={
-          isThemed
-            ? {
-                background: `linear-gradient(90deg, transparent 5%, ${accentColor}cc 45%, ${secondary}99 65%, transparent 95%)`,
-              }
-            : {
-                background:
-                  'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.11), transparent)',
-              }
-        }
+        style={{
+          background: isThemed
+            ? `linear-gradient(90deg, transparent 4%, rgba(255, 255, 255, 0.52) 26%, ${effectiveAccent}dd 50%, ${effectiveSecondary}99 74%, transparent 96%)`
+            : `linear-gradient(90deg, transparent 6%, rgba(255, 255, 255, 0.36) 35%, ${effectiveAccent}80 62%, transparent 94%)`,
+        }}
       />
 
       <div className="relative z-[1] h-full">{children}</div>

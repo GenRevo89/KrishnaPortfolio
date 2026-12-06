@@ -434,7 +434,7 @@ export default function VenturesContent() {
             </p>
           </div>
 
-          {/* Filter Pills */}
+          {/* Liquid Glass Filter Pills */}
           <div className="flex flex-wrap gap-2">
             {VENTURE_FILTERS.map((cat) => {
               const active = filter === cat;
@@ -443,11 +443,20 @@ export default function VenturesContent() {
                   key={cat}
                   type="button"
                   onClick={() => setFilter(cat)}
-                  className={`px-3.5 py-2 rounded-lg font-mono text-[10px] tracking-wider uppercase transition-all duration-200 border cursor-pointer ${
-                    active
-                      ? 'border-[#8B5CF6]/55 bg-[#8B5CF6]/18 text-[#c4b5fd]'
-                      : 'border-white/[0.07] bg-white/[0.02] text-white/45 hover:text-white/80 hover:border-white/15'
+                  className={`liquid-pill px-4 py-2 rounded-full font-mono text-[10px] tracking-wider uppercase cursor-pointer ${
+                    active ? 'text-white' : 'text-white/55 hover:text-white/90'
                   }`}
+                  style={
+                    active
+                      ? {
+                          borderColor: 'rgba(139, 92, 246, 0.65)',
+                          background:
+                            'linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(139,92,246,0.28) 55%, rgba(139,92,246,0.14) 100%)',
+                          boxShadow:
+                            'inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 22px -8px rgba(139,92,246,0.55)',
+                        }
+                      : undefined
+                  }
                 >
                   {FILTER_LABELS[cat]}
                 </button>

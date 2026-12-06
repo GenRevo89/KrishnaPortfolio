@@ -1,8 +1,14 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SPATIAL_WAYPOINTS } from './spatialConfig';
 import { useSpatial } from './SpatialContext';
+
+type RimStyle = CSSProperties & {
+  '--rim-accent'?: string;
+  '--rim-accent-2'?: string;
+};
 
 export default function ExploreHud() {
   const {
@@ -16,16 +22,30 @@ export default function ExploreHud() {
     telemetry,
   } = useSpatial();
 
+  const rimStyle: RimStyle = {
+    '--rim-accent': activeWaypoint.accent,
+    '--rim-accent-2': activeWaypoint.secondaryAccent,
+  };
+
   return (
     <>
-      {/* Desktop right-edge Spatial Waypoint Rail */}
+      {/* Desktop right-edge Liquid Glass Mercury Waypoint Rail */}
       <aside
         aria-label="Spatial navigation waypoints"
         className={`fixed right-4 xl:right-6 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col items-center gap-2.5 transition-all duration-500 ${
-          exploreMode ? 'opacity-100' : 'opacity-70 hover:opacity-100'
+          exploreMode ? 'opacity-100' : 'opacity-80 hover:opacity-100'
         }`}
       >
-        <div className="relative flex flex-col items-center gap-2 py-3 px-2 rounded-full border border-white/[0.07] bg-[#06090e]/60 backdrop-blur-xl shadow-2xl">
+        <div
+          style={rimStyle}
+          className="liquid-capsule liquid-rim relative flex flex-col items-center gap-2 py-3.5 px-2 rounded-full"
+        >
+          {/* Vertical liquid specular ridge */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-3 bottom-3 left-[3px] w-px rounded-full bg-gradient-to-b from-white/40 via-white/10 to-transparent"
+          />
+
           {SPATIAL_WAYPOINTS.map((wp, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -37,19 +57,21 @@ export default function ExploreHud() {
                 aria-label={`Navigate to ${wp.label}`}
                 aria-current={isActive ? 'page' : undefined}
               >
-                {/* Hover tooltip */}
-                <span className="pointer-events-none absolute right-10 px-2.5 py-1 rounded-md bg-[#080c12]/95 border border-white/10 font-mono text-[10px] tracking-[0.15em] uppercase text-white/80 whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-lg">
+                {/* Refractive Liquid Glass Tooltip */}
+                <span className="liquid-capsule pointer-events-none absolute right-10 px-3 py-1 rounded-full font-mono text-[10px] tracking-[0.16em] uppercase text-white/90 whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">
                   {wp.label}
                 </span>
 
-                {/* Waypoint dot */}
+                {/* Glowing suspended droplet dot */}
                 <span
                   className="block rounded-full transition-all duration-300"
                   style={{
-                    width: isActive ? '9px' : '5px',
-                    height: isActive ? '9px' : '5px',
-                    backgroundColor: isActive ? wp.accent : 'rgba(255,255,255,0.28)',
-                    boxShadow: isActive ? `0 0 12px ${wp.accent}` : 'none',
+                    width: isActive ? '10px' : '5px',
+                    height: isActive ? '10px' : '5px',
+                    background: isActive
+                      ? `radial-gradient(circle at 35% 30%, #ffffff, ${wp.accent} 62%)`
+                      : 'rgba(255, 255, 255, 0.34)',
+                    boxShadow: isActive ? `0 0 14px ${wp.accent}` : 'none',
                   }}
                 />
               </button>
@@ -58,7 +80,7 @@ export default function ExploreHud() {
         </div>
       </aside>
 
-      {/* Interactive 3D Explore Mode Control Dock */}
+      {/* Interactive 3D Explore Mode Liquid Glass Control Dock */}
       <AnimatePresence>
         {exploreMode && (
           <motion.div
@@ -69,23 +91,32 @@ export default function ExploreHud() {
             className="fixed bottom-0 left-0 right-0 z-40 pointer-events-none flex flex-col items-center px-3 sm:px-6"
             style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
           >
-            {/* Subtle interactive hint */}
-            <p className="mb-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-white/45 text-center px-3 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/[0.06]">
+            {/* Subtle interactive hint pill */}
+            <p className="liquid-capsule mb-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-white/60 text-center px-3.5 py-1.5 rounded-full">
               Drag to orbit · Scroll or pinch to zoom · Tap substrate to seed life
             </p>
 
-            {/* Primary glass dock */}
+            {/* Primary sculpted liquid glass dock */}
             <div
-              className="pointer-events-auto w-full max-w-2xl rounded-2xl border bg-[#06090e]/80 backdrop-blur-2xl shadow-[0_16px_60px_rgba(0,0,0,0.65)] px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-col gap-3"
-              style={{ borderColor: `${activeWaypoint.accent}35` }}
+              className="liquid-capsule liquid-rim pointer-events-auto relative w-full max-w-2xl rounded-3xl overflow-hidden px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col gap-3"
+              style={rimStyle}
             >
-              <div className="flex items-center justify-between gap-3">
+              {/* Top specular lip */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 top-0 h-[1.5px]"
+                style={{
+                  background: `linear-gradient(90deg, transparent, rgba(255,255,255,0.55) 28%, ${activeWaypoint.accent}cc 52%, transparent)`,
+                }}
+              />
+
+              <div className="relative z-[1] flex items-center justify-between gap-3">
                 {/* Prev / Domain info / Next */}
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                   <button
                     type="button"
                     onClick={() => navigateStep(-1)}
-                    className="w-9 h-9 shrink-0 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-white/70 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                    className="liquid-pill w-9 h-9 shrink-0 rounded-full text-white/80 hover:text-white flex items-center justify-center cursor-pointer"
                     aria-label="Previous 3D sanctuary"
                   >
                     ←
@@ -103,7 +134,7 @@ export default function ExploreHud() {
                         {activeWaypoint.title}
                       </span>
                     </div>
-                    <p className="font-mono text-[10px] tracking-wider text-white/45 truncate">
+                    <p className="font-mono text-[10px] tracking-wider text-white/50 truncate">
                       {activeWaypoint.subtitle} · GEN {telemetry.generation} ·{' '}
                       {telemetry.aliveCount} LIVE
                     </p>
@@ -112,7 +143,7 @@ export default function ExploreHud() {
                   <button
                     type="button"
                     onClick={() => navigateStep(1)}
-                    className="w-9 h-9 shrink-0 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-white/70 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                    className="liquid-pill w-9 h-9 shrink-0 rounded-full text-white/80 hover:text-white flex items-center justify-center cursor-pointer"
                     aria-label="Next 3D sanctuary"
                   >
                     →
@@ -124,7 +155,7 @@ export default function ExploreHud() {
                   <button
                     type="button"
                     onClick={triggerSeedBurst}
-                    className="px-3 py-2 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.09] font-mono text-[10px] sm:text-xs tracking-wider uppercase text-white/80 hover:text-white transition-all cursor-pointer"
+                    className="liquid-pill px-3.5 py-2 rounded-full font-mono text-[10px] sm:text-xs tracking-wider uppercase text-white/85 hover:text-white cursor-pointer"
                     title="Trigger Conway rain burst"
                   >
                     Seed
@@ -132,11 +163,12 @@ export default function ExploreHud() {
                   <button
                     type="button"
                     onClick={() => setExploreMode(false)}
-                    className="px-3.5 py-2 rounded-xl border font-mono text-[10px] sm:text-xs tracking-wider uppercase transition-all cursor-pointer"
+                    className="liquid-pill px-4 py-2 rounded-full font-mono text-[10px] sm:text-xs tracking-wider uppercase cursor-pointer"
                     style={{
-                      borderColor: `${activeWaypoint.accent}60`,
-                      backgroundColor: `${activeWaypoint.accent}1a`,
-                      color: activeWaypoint.accent,
+                      borderColor: `${activeWaypoint.accent}75`,
+                      background: `linear-gradient(180deg, rgba(255,255,255,0.18) 0%, ${activeWaypoint.accent}2e 55%, ${activeWaypoint.accent}18 100%)`,
+                      color: '#ffffff',
+                      boxShadow: `inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 22px -6px ${activeWaypoint.accent}55`,
                     }}
                   >
                     Open Page
@@ -145,7 +177,7 @@ export default function ExploreHud() {
               </div>
 
               {/* Mobile / Tablet compact waypoint strip */}
-              <div className="flex lg:hidden items-center justify-between gap-1 pt-2 border-t border-white/[0.06] overflow-x-auto no-scrollbar">
+              <div className="relative z-[1] flex lg:hidden items-center justify-between gap-1 pt-2.5 border-t border-white/[0.08] overflow-x-auto no-scrollbar">
                 {SPATIAL_WAYPOINTS.map((wp, idx) => {
                   const isActive = idx === activeIndex;
                   return (
@@ -153,10 +185,11 @@ export default function ExploreHud() {
                       key={wp.id}
                       type="button"
                       onClick={() => navigateToIndex(idx)}
-                      className="px-2.5 py-1.5 rounded-lg font-mono text-[10px] tracking-wider uppercase transition-colors whitespace-nowrap cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-full font-mono text-[10px] tracking-wider uppercase transition-all whitespace-nowrap cursor-pointer border"
                       style={{
-                        color: isActive ? wp.accent : 'rgba(255,255,255,0.45)',
-                        backgroundColor: isActive ? `${wp.accent}18` : 'transparent',
+                        color: isActive ? '#ffffff' : 'rgba(255, 255, 255, 0.5)',
+                        borderColor: isActive ? `${wp.accent}55` : 'transparent',
+                        backgroundColor: isActive ? `${wp.accent}24` : 'transparent',
                       }}
                     >
                       {wp.label}

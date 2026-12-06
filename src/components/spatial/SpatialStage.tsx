@@ -1,8 +1,13 @@
 'use client';
 
-import { ReactNode } from 'react';
+import { ReactNode, type CSSProperties } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { useSpatial } from './SpatialContext';
+
+type RimStyle = CSSProperties & {
+  '--rim-accent'?: string;
+  '--rim-accent-2'?: string;
+};
 
 export default function SpatialStage({ children }: { children: ReactNode }) {
   const {
@@ -23,7 +28,7 @@ export default function SpatialStage({ children }: { children: ReactNode }) {
         opacity: 0,
         y: travelDirection > 0 ? 32 : -24,
         scale: travelDirection > 0 ? 0.96 : 1.025,
-        filter: 'blur(8px)',
+        filter: 'blur(10px)',
       };
 
   const animateVariant = reducedMotion
@@ -35,9 +40,14 @@ export default function SpatialStage({ children }: { children: ReactNode }) {
         filter: 'blur(0px)',
       };
 
+  const pillStyle: RimStyle = {
+    '--rim-accent': activeWaypoint.accent,
+    '--rim-accent-2': activeWaypoint.secondaryAccent,
+  };
+
   return (
     <MotionConfig reducedMotion="user">
-      {/* Main synchronized content viewport — stays retracted during 3D flight, materializes on arrival */}
+      {/* Main synchronized content viewport — stays retracted during 3D flight, condenses on arrival */}
       <main
         className={`relative z-10 flex-1 w-full min-h-0 flex flex-col transition-opacity duration-300 ${
           showContent ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none select-none'
@@ -54,7 +64,7 @@ export default function SpatialStage({ children }: { children: ReactNode }) {
               initial={initialVariant}
               animate={animateVariant}
               transition={{
-                duration: reducedMotion ? 0.18 : 0.58,
+                duration: reducedMotion ? 0.18 : 0.6,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="w-full h-full flex-1 min-h-0 flex flex-col will-change-transform"
@@ -65,35 +75,43 @@ export default function SpatialStage({ children }: { children: ReactNode }) {
         </div>
       </main>
 
-      {/* Unobstructed 3D Flight Telemetry Pill while soaring between sanctuaries */}
+      {/* Unobstructed Prismatic Liquid Glass Flight Pill while soaring between sanctuaries */}
       <AnimatePresence>
         {isFlying && !exploreMode && (
           <motion.div
             key={`flight-${flightId}`}
-            initial={{ opacity: 0, y: 16, scale: 0.96 }}
+            initial={{ opacity: 0, y: 18, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
             className="fixed bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-40 pointer-events-none px-4"
             style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
           >
             <div
-              className="flex flex-col items-center gap-1.5 px-5 py-2.5 rounded-2xl border bg-[#06090e]/75 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.6)]"
-              style={{ borderColor: `${activeWaypoint.accent}45` }}
+              className="liquid-capsule liquid-rim relative overflow-hidden flex flex-col items-center gap-1 px-6 py-3 rounded-full"
+              style={pillStyle}
             >
-              <div className="flex items-center gap-2.5">
+              {/* Animated refractive light sweep across glass while flying */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 w-24 animate-liquid-sheen"
+                style={{
+                  background: `linear-gradient(90deg, transparent, rgba(255,255,255,0.22), ${activeWaypoint.accent}38, transparent)`,
+                }}
+              />
+              <div className="relative z-[1] flex items-center gap-2.5">
                 <span
-                  className="w-2 h-2 rounded-full animate-pulse shrink-0"
+                  className="w-2.5 h-2.5 rounded-full animate-pulse shrink-0"
                   style={{
-                    backgroundColor: activeWaypoint.accent,
-                    boxShadow: `0 0 10px ${activeWaypoint.accent}`,
+                    background: `radial-gradient(circle at 35% 30%, #ffffff, ${activeWaypoint.accent} 65%)`,
+                    boxShadow: `0 0 12px ${activeWaypoint.accent}`,
                   }}
                 />
-                <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-white/90 whitespace-nowrap">
+                <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-white/95 whitespace-nowrap">
                   {activeWaypoint.icon}&nbsp;&nbsp;{activeWaypoint.label}
                 </span>
               </div>
-              <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-white/45 whitespace-nowrap">
+              <span className="relative z-[1] font-mono text-[9px] tracking-[0.16em] uppercase text-white/55 whitespace-nowrap">
                 {activeWaypoint.title}
               </span>
             </div>

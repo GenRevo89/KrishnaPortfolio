@@ -132,7 +132,7 @@ export default function HomePage() {
               </span>
             </motion.p>
 
-            {/* CTAs */}
+            {/* Liquid Glass CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -141,23 +141,30 @@ export default function HomePage() {
             >
               <Link
                 href="/research"
-                className="group px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-accent/40 bg-accent/10 text-accent text-sm font-light tracking-wide hover:bg-accent/18 hover:border-accent/65 transition-all duration-300 inline-flex items-center gap-2"
+                className="liquid-pill group px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-white text-sm font-light tracking-wide inline-flex items-center gap-2"
+                style={{
+                  borderColor: 'rgba(61, 216, 176, 0.52)',
+                  background:
+                    'linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(61, 216, 176, 0.24) 55%, rgba(61, 216, 176, 0.1) 100%)',
+                  boxShadow:
+                    'inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 28px -8px rgba(61, 216, 176, 0.48)',
+                }}
               >
-                Explore My Work
-                <span className="group-hover:translate-x-1 transition-transform duration-300">
+                <span>Explore My Work</span>
+                <span className="text-accent group-hover:translate-x-1 transition-transform duration-300">
                   →
                 </span>
               </Link>
               <Link
                 href="/about"
-                className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-white/10 bg-white/[0.02] text-white/65 text-sm font-light tracking-wide hover:text-white hover:border-white/25 hover:bg-white/[0.05] transition-all duration-300"
+                className="liquid-pill px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-white/80 hover:text-white text-sm font-light tracking-wide"
               >
                 About Me
               </Link>
               <button
                 type="button"
                 onClick={() => setExploreMode(true)}
-                className="px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl border border-white/[0.08] text-white/50 text-xs font-mono tracking-[0.16em] uppercase hover:text-accent hover:border-accent/35 hover:bg-accent/[0.06] transition-all duration-300 cursor-pointer"
+                className="liquid-pill px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-white/70 hover:text-accent text-xs font-mono tracking-[0.16em] uppercase cursor-pointer"
               >
                 3D World ↗
               </button>
@@ -196,16 +203,17 @@ export default function HomePage() {
               delay={0.05 + i * 0.05}
               accentColor={card.accent}
               className="group"
-              flat
+              themed
             >
               <Link href={card.href} className="flex flex-col h-full">
-                {/* Icon */}
+                {/* Liquid Glass Domain Icon Orb */}
                 <div
-                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl border flex items-center justify-center text-lg sm:text-xl mb-5 sm:mb-6 transition-all duration-500 group-hover:scale-110"
+                  className="w-12 h-12 sm:w-13 sm:h-13 rounded-2xl border flex items-center justify-center text-lg sm:text-xl mb-5 sm:mb-6 transition-all duration-500 group-hover:scale-110"
                   style={{
-                    borderColor: `${card.accent}40`,
+                    borderColor: `${card.accent}52`,
                     color: card.accent,
-                    backgroundColor: `${card.accent}12`,
+                    background: `linear-gradient(155deg, rgba(255,255,255,0.16) 0%, ${card.accent}24 55%, ${card.accent}0c 100%)`,
+                    boxShadow: `inset 0 1px 0 rgba(255,255,255,0.4), 0 8px 22px -8px ${card.accent}45`,
                   }}
                 >
                   {card.icon}

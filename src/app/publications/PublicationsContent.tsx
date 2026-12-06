@@ -89,7 +89,7 @@ export default function PublicationsContent() {
         {/* ─── FEATURED ACADEMIC PREPRINT & JOURNAL SPOTLIGHT ─── */}
         {mwfPreprint && (
           <div className="mb-10 sm:mb-12 space-y-4">
-            <GlassCard delay={0.04} glow flat accentColor="#3DD8B0">
+            <GlassCard delay={0.04} glow themed accentColor="#3DD8B0" secondaryAccent="#F59E0B">
               <div className="flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex flex-wrap items-center gap-2">
@@ -119,7 +119,14 @@ export default function PublicationsContent() {
                     href={mwfPreprint.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-accent/45 bg-accent/12 text-accent font-mono text-[11px] tracking-[0.14em] uppercase hover:bg-accent/20 transition-colors"
+                    className="liquid-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white font-mono text-[11px] tracking-[0.14em] uppercase"
+                    style={{
+                      borderColor: 'rgba(61, 216, 176, 0.55)',
+                      background:
+                        'linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(61,216,176,0.24) 55%, rgba(61,216,176,0.1) 100%)',
+                      boxShadow:
+                        'inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 24px -10px rgba(61,216,176,0.5)',
+                    }}
                   >
                     <span>Read on engrXiv</span>
                     <span aria-hidden="true">↗</span>
@@ -129,7 +136,7 @@ export default function PublicationsContent() {
                       href={mwfPreprint.pdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/12 bg-white/[0.03] text-white/75 hover:text-white hover:border-white/25 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors"
+                      className="liquid-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white/80 hover:text-white font-mono text-[11px] tracking-[0.14em] uppercase"
                     >
                       <span>Download PDF</span>
                       <span aria-hidden="true">↗</span>
@@ -140,7 +147,7 @@ export default function PublicationsContent() {
             </GlassCard>
 
             {currentBiologyPaper && (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-5 py-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.02]">
+              <div className="glass-card liquid-rim flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-5 py-3.5 rounded-2xl overflow-hidden">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 mb-1">
                     <span className="font-mono text-[10px] uppercase tracking-wider text-[#FBBF24]">
@@ -166,16 +173,25 @@ export default function PublicationsContent() {
           </div>
         )}
 
-        {/* Series Filter Bar */}
+        {/* Liquid Glass Series Filter Bar */}
         <div className="flex flex-wrap gap-2 mb-4">
           <button
             type="button"
             onClick={() => setActiveSeries('all')}
-            className={`px-3.5 sm:px-4 py-2 rounded-lg font-mono text-[10px] sm:text-[11px] tracking-wider uppercase transition-all duration-200 border cursor-pointer ${
-              activeSeries === 'all'
-                ? 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#FBBF24]'
-                : 'border-white/[0.07] bg-white/[0.02] text-white/45 hover:text-white/80 hover:border-white/15'
+            className={`liquid-pill px-4 py-2 rounded-full font-mono text-[10px] sm:text-[11px] tracking-wider uppercase cursor-pointer ${
+              activeSeries === 'all' ? 'text-white' : 'text-white/55 hover:text-white/90'
             }`}
+            style={
+              activeSeries === 'all'
+                ? {
+                    borderColor: 'rgba(245, 158, 11, 0.65)',
+                    background:
+                      'linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(245,158,11,0.28) 55%, rgba(245,158,11,0.14) 100%)',
+                    boxShadow:
+                      'inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 22px -8px rgba(245,158,11,0.52)',
+                  }
+                : undefined
+            }
           >
             All ({PUBLICATIONS.length})
           </button>
@@ -187,11 +203,20 @@ export default function PublicationsContent() {
                 key={key}
                 type="button"
                 onClick={() => setActiveSeries(key)}
-                className={`px-3.5 sm:px-4 py-2 rounded-lg font-mono text-[10px] sm:text-[11px] tracking-wider uppercase transition-all duration-200 border cursor-pointer ${
-                  active
-                    ? 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#FBBF24]'
-                    : 'border-white/[0.07] bg-white/[0.02] text-white/45 hover:text-white/80 hover:border-white/15'
+                className={`liquid-pill px-4 py-2 rounded-full font-mono text-[10px] sm:text-[11px] tracking-wider uppercase cursor-pointer ${
+                  active ? 'text-white' : 'text-white/55 hover:text-white/90'
                 }`}
+                style={
+                  active
+                    ? {
+                        borderColor: 'rgba(245, 158, 11, 0.65)',
+                        background:
+                          'linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(245,158,11,0.28) 55%, rgba(245,158,11,0.14) 100%)',
+                        boxShadow:
+                          'inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 22px -8px rgba(245,158,11,0.52)',
+                      }
+                    : undefined
+                }
               >
                 {SERIES_INFO[key].shortLabel} ({count})
               </button>

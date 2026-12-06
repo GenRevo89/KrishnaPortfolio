@@ -164,7 +164,7 @@ export default function DesignContent() {
           subtitle="A decade of graphic design, film production, interior design, photography, and animation — from Bollywood to Blender."
         />
 
-        {/* Filter tabs */}
+        {/* Liquid Glass Filter Pills */}
         <div className="flex flex-wrap gap-2 mb-6 sm:mb-8">
           {CATEGORIES.map((cat) => {
             const active = filter === cat;
@@ -173,11 +173,20 @@ export default function DesignContent() {
                 key={cat}
                 type="button"
                 onClick={() => setFilter(cat)}
-                className={`px-4 py-2 rounded-lg font-mono text-[10px] sm:text-[11px] tracking-wider uppercase transition-all duration-200 border cursor-pointer ${
-                  active
-                    ? 'border-[#0EA5E9]/50 bg-[#0EA5E9]/15 text-[#38bdf8]'
-                    : 'border-white/[0.07] bg-white/[0.02] text-white/45 hover:text-white/80 hover:border-white/15'
+                className={`liquid-pill px-4 py-2 rounded-full font-mono text-[10px] sm:text-[11px] tracking-wider uppercase cursor-pointer ${
+                  active ? 'text-white' : 'text-white/55 hover:text-white/90'
                 }`}
+                style={
+                  active
+                    ? {
+                        borderColor: 'rgba(14, 165, 233, 0.65)',
+                        background:
+                          'linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(14,165,233,0.28) 55%, rgba(14,165,233,0.14) 100%)',
+                        boxShadow:
+                          'inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 22px -8px rgba(14,165,233,0.55)',
+                      }
+                    : undefined
+                }
               >
                 {cat}
               </button>
