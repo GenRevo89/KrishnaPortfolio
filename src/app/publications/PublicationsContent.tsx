@@ -5,57 +5,215 @@ import { useRef, useState } from 'react';
 import SectionHeader from '@/components/ui/SectionHeader';
 import GlassCard from '@/components/ui/GlassCard';
 import PagePane from '@/components/ui/PagePane';
-import MediaModal, { MediaItem } from '@/components/ui/MediaModal';
-import { PUBLICATIONS, Publication } from '@/data/content';
+import MediaModal from '@/components/ui/MediaModal';
+import { PUBLICATIONS, ACADEMIC_ENTRIES, Publication } from '@/data/content';
 
-const SERIES_INFO: Record<string, { label: string; description: string }> = {
+const SERIES_INFO: Record<
+  Publication['series'],
+  { label: string; shortLabel: string; description: string }
+> = {
   'utility-network': {
     label: 'The Utility Network',
+    shortLabel: 'Utility Network',
     description:
-      'A groundbreaking series of treatises and manifestos mapping the architecture of a new kind of civilization — a blueprint for a network state united by meaningful work.',
+      'Nine technical treatises and manifestos mapping meaningful human-AI work, neuro-mimetic organizations, dynamic phenomenology, industrial automation, intentionality, and memory.',
+  },
+  'non-fiction': {
+    label: 'Trade Non-Fiction',
+    shortLabel: 'Non-Fiction',
+    description:
+      'Accessible deep dives uniting mathematics, complex systems, classical philosophy, and economic history — from coupled oscillators and AI alignment to the thermodynamics of value.',
+  },
+  fiction: {
+    label: 'Fiction & The Bansi Inquiries',
+    shortLabel: 'Fiction',
+    description:
+      'Five literary novels spanning 10th-century Ellora, 1928 colonial Gujarat, contemporary Varanasi satire, monsoon India road noir, and hard-neurobiology courtroom suspense.',
   },
   meditations: {
     label: 'Meditations Series',
+    shortLabel: 'Meditations',
     description:
-      'Applies The Utility Network philosophy to historical, literary, and cultural analysis — deep meditations on how ideas shape civilizations.',
-  },
-  cinema: {
-    label: 'Cinema Series',
-    description:
-      'Translates complex ideas about power, identity, and transformation into compelling human stories through cinematic form.',
+      'Historical, literary, and cultural monographs examining how poetic and philosophical architecture shapes empire, agency, and modern technology.',
   },
   epic: {
     label: 'Epic Series',
+    shortLabel: 'Epic',
     description:
-      'The literary pinnacle — long-form verse narratives in the tradition of Homer, Virgil, Dante, and Milton.',
+      'Long-form verse epics in the classical tradition — spanning cosmic blank verse in Atlantis and a seven-book modern corporate Ramayana in Contemporanea.',
+  },
+  childrens: {
+    label: "Chandra's Big Wide World",
+    shortLabel: "Children's",
+    description:
+      'Illustrated watercolor read-aloud picture books for ages 0–3 built around early-childhood speech rhythms, playful sound words, and sunrise-to-bedtime journeys across continents.',
+  },
+  cinema: {
+    label: 'Cinema Series',
+    shortLabel: 'Cinema',
+    description:
+      'Translating questions of power, memory, and reckoning into feature-length dramatic screenwriting.',
   },
 };
 
-const SERIES_ORDER = ['utility-network', 'meditations', 'cinema', 'epic'] as const;
+const SERIES_ORDER: Publication['series'][] = [
+  'utility-network',
+  'non-fiction',
+  'fiction',
+  'meditations',
+  'epic',
+  'childrens',
+  'cinema',
+];
+type SeriesFilter = 'all' | Publication['series'];
 
 export default function PublicationsContent() {
   const [selected, setSelected] = useState<Publication | null>(null);
+  const [activeSeries, setActiveSeries] = useState<SeriesFilter>('all');
+
+  const mwfPreprint = ACADEMIC_ENTRIES.find((e) => e.doi === '10.31224/4530');
+  const currentBiologyPaper = ACADEMIC_ENTRIES.find((e) => e.venue === 'Current Biology');
+
+  const visibleSeries =
+    activeSeries === 'all' ? SERIES_ORDER : SERIES_ORDER.filter((s) => s === activeSeries);
 
   return (
     <PagePane maxWidth="5xl">
-      <section className="section-padding pb-0">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeader
-            kicker="Publications"
-            title="The Written Word"
-            subtitle="Eight published books, a political thriller screenplay, and a 4,700-line Miltonic epic — all exploring the architecture of meaningful civilization."
-          />
+      <section className="section-padding pt-2 sm:pt-4 pb-0">
+        <SectionHeader
+          kicker="Publications"
+          title="The Written Word"
+          subtitle="Twenty-four books across systems science, philosophy, fiction, epic verse, and children's literature — plus a feature screenplay, a peer-reviewed Current Biology paper, and open-access research on engrXiv."
+        />
+
+        {/* ─── FEATURED ACADEMIC PREPRINT & JOURNAL SPOTLIGHT ─── */}
+        {mwfPreprint && (
+          <div className="mb-10 sm:mb-12 space-y-4">
+            <GlassCard delay={0.04} glow flat accentColor="#3DD8B0">
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-accent/15 text-accent border border-accent/35">
+                      Featured Preprint · engrXiv
+                    </span>
+                    <span className="px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#F59E0B]/15 text-[#FBBF24] border border-[#F59E0B]/35">
+                      {mwfPreprint.downloads} Downloads
+                    </span>
+                  </div>
+                  <span className="font-mono text-[10px] text-white/40">
+                    DOI: {mwfPreprint.doi} · {mwfPreprint.date}
+                  </span>
+                </div>
+
+                <div>
+                  <h2 className="font-serif text-xl sm:text-2xl font-light text-white/95 leading-snug">
+                    {mwfPreprint.title}
+                  </h2>
+                  <p className="mt-2.5 text-sm text-white/60 leading-relaxed font-light">
+                    {mwfPreprint.description}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href={mwfPreprint.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-accent/45 bg-accent/12 text-accent font-mono text-[11px] tracking-[0.14em] uppercase hover:bg-accent/20 transition-colors"
+                  >
+                    <span>Read on engrXiv</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  {mwfPreprint.pdfUrl && (
+                    <a
+                      href={mwfPreprint.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/12 bg-white/[0.03] text-white/75 hover:text-white hover:border-white/25 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors"
+                    >
+                      <span>Download PDF</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </GlassCard>
+
+            {currentBiologyPaper && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-5 py-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.02]">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#FBBF24]">
+                      Peer-Reviewed · Current Biology (2024)
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-white/75 truncate">
+                    {currentBiologyPaper.title}
+                  </p>
+                </div>
+                {currentBiologyPaper.link && (
+                  <a
+                    href={currentBiologyPaper.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 font-mono text-[11px] tracking-wider uppercase text-accent/85 hover:text-accent transition-colors"
+                  >
+                    View Paper ↗
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Series Filter Bar */}
+        <div className="flex flex-wrap gap-2 mb-4">
+          <button
+            type="button"
+            onClick={() => setActiveSeries('all')}
+            className={`px-3.5 sm:px-4 py-2 rounded-lg font-mono text-[10px] sm:text-[11px] tracking-wider uppercase transition-all duration-200 border cursor-pointer ${
+              activeSeries === 'all'
+                ? 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#FBBF24]'
+                : 'border-white/[0.07] bg-white/[0.02] text-white/45 hover:text-white/80 hover:border-white/15'
+            }`}
+          >
+            All ({PUBLICATIONS.length})
+          </button>
+          {SERIES_ORDER.map((key) => {
+            const active = activeSeries === key;
+            const count = PUBLICATIONS.filter((p) => p.series === key).length;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setActiveSeries(key)}
+                className={`px-3.5 sm:px-4 py-2 rounded-lg font-mono text-[10px] sm:text-[11px] tracking-wider uppercase transition-all duration-200 border cursor-pointer ${
+                  active
+                    ? 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#FBBF24]'
+                    : 'border-white/[0.07] bg-white/[0.02] text-white/45 hover:text-white/80 hover:border-white/15'
+                }`}
+              >
+                {SERIES_INFO[key].shortLabel} ({count})
+              </button>
+            );
+          })}
         </div>
       </section>
 
       {/* ─── SERIES SECTIONS ────────────────────────────────── */}
-      {SERIES_ORDER.map((seriesKey) => {
+      {visibleSeries.map((seriesKey, idx) => {
         const info = SERIES_INFO[seriesKey];
         const books = PUBLICATIONS.filter((p) => p.series === seriesKey);
         if (books.length === 0) return null;
 
         return (
-          <SeriesSection key={seriesKey} info={info} books={books} onSelect={setSelected} />
+          <SeriesSection
+            key={seriesKey}
+            info={info}
+            books={books}
+            isFirst={idx === 0}
+            onSelect={setSelected}
+          />
         );
       })}
 
@@ -71,107 +229,183 @@ export default function PublicationsContent() {
           media={selected.cover ? [{ type: 'image' as const, src: selected.cover }] : []}
           color={selected.color}
           link={selected.link}
+          linkLabel={selected.linkLabel || 'View Edition'}
+          secondaryLink={selected.secondaryLink}
+          secondaryLinkLabel={selected.secondaryLinkLabel}
         >
-          <p className="text-[11px] font-mono tracking-wider text-[rgba(255,255,255,0.25)] uppercase mb-2">
-            Audience
-          </p>
-          <p className="text-sm text-[rgba(255,255,255,0.5)] mb-8">
-            {selected.audience}
-          </p>
+          <div className="text-center">
+            <p className="text-[10px] font-mono tracking-[0.2em] text-white/35 uppercase mb-1.5">
+              Target Audience
+            </p>
+            <p className="text-sm text-white/65 font-light">{selected.audience}</p>
+          </div>
         </MediaModal>
       )}
     </PagePane>
   );
 }
 
+function MonographCoverFallback({ book }: { book: Publication }) {
+  return (
+    <div
+      className="relative w-full aspect-[4/3] sm:aspect-square rounded-xl overflow-hidden mb-5 sm:mb-6 border border-white/[0.08] flex flex-col justify-between p-6"
+      style={{
+        background: `radial-gradient(circle at 80% 18%, ${book.color}28 0%, rgba(10, 13, 19, 0.96) 65%)`,
+      }}
+    >
+      {/* Subtle geometric hairline lattice */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-20 pointer-events-none"
+        style={{
+          backgroundImage: `linear-gradient(${book.color}30 1px, transparent 1px), linear-gradient(90deg, ${book.color}30 1px, transparent 1px)`,
+          backgroundSize: '28px 28px',
+        }}
+      />
+      <div className="relative z-10 flex items-center justify-between">
+        <span
+          className="font-mono text-[9px] tracking-[0.22em] uppercase"
+          style={{ color: book.color }}
+        >
+          The Utility Company
+        </span>
+        {book.badge && (
+          <span className="font-mono text-[9px] tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/45 border border-white/10 text-white/70">
+            {book.badge}
+          </span>
+        )}
+      </div>
+
+      <div className="relative z-10 my-auto py-4">
+        <div
+          className="w-8 h-0.5 mb-3 rounded-full"
+          style={{ backgroundColor: book.color }}
+        />
+        <p className="font-serif text-xl sm:text-2xl font-light text-white/95 leading-tight">
+          {book.title}
+        </p>
+        <p className="mt-2 text-xs text-white/55 italic line-clamp-2">{book.subtitle}</p>
+      </div>
+
+      <div className="relative z-10 flex items-center justify-between pt-3 border-t border-white/[0.08]">
+        <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/45">
+          Krishna Patel
+        </span>
+        <span className="font-mono text-[10px]" style={{ color: `${book.color}cc` }}>
+          ◈
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function SeriesSection({
   info,
   books,
+  isFirst,
   onSelect,
 }: {
   info: { label: string; description: string };
-  books: typeof PUBLICATIONS;
+  books: Publication[];
+  isFirst: boolean;
   onSelect: (book: Publication) => void;
 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.05 });
 
   return (
-    <section ref={ref} className="section-padding border-t border-[rgba(255,255,255,0.03)]">
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-10"
-        >
-          <h3 className="font-mono text-xs tracking-[0.2em] uppercase text-accent/60 mb-2">
-            {info.label}
-          </h3>
-          <p className="text-sm text-[rgba(255,255,255,0.35)] max-w-2xl leading-relaxed">
-            {info.description}
-          </p>
-        </motion.div>
+    <section
+      ref={ref}
+      className={`section-padding ${isFirst ? 'pt-6 sm:pt-8' : 'border-t border-white/[0.06]'}`}
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.5 }}
+        className="mb-7 sm:mb-9"
+      >
+        <h2 className="font-mono text-xs tracking-[0.2em] uppercase text-[#F59E0B]/85 mb-2">
+          {info.label}
+        </h2>
+        <p className="text-sm sm:text-base text-white/55 max-w-2xl leading-relaxed font-light">
+          {info.description}
+        </p>
+      </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {books.map((book, i) => (
-            <GlassCard key={book.title} delay={0.1 + i * 0.1} className="group overflow-hidden cursor-pointer" flat>
-              <div className="h-full flex flex-col" onClick={() => onSelect(book)}>
-                {/* Book Cover */}
-                {book.cover && (
-                  <div className="relative w-full aspect-[1/1] rounded-xl overflow-hidden mb-8 border border-[rgba(255,255,255,0.06)]">
-                    <img
-                      src={book.cover}
-                      alt={book.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[rgba(5,5,5,0.6)] to-transparent" />
-                  </div>
-                )}
-
-                {/* Color accent bar */}
-                <div
-                  className="w-10 h-1 rounded-full mb-6 transition-all duration-500 group-hover:w-16"
-                  style={{ backgroundColor: book.color }}
-                />
-
-                {/* Title */}
-                <h4 className="font-serif text-xl md:text-2xl font-light text-white/90 mb-3 leading-tight">
-                  {book.title}
-                </h4>
-                <p className="text-sm text-[rgba(255,255,255,0.35)] italic mb-6">
-                  {book.subtitle}
-                </p>
-
-                {/* Description */}
-                <p className="text-sm text-[rgba(255,255,255,0.4)] leading-relaxed mb-8">
-                  {book.description}
-                </p>
-
-                {/* Key Concepts */}
-                <div className="flex flex-wrap gap-3 mb-6">
-                  {book.keyConcepts.map((concept) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+        {books.map((book, i) => (
+          <GlassCard
+            key={book.title}
+            delay={0.04 * i}
+            accentColor={book.color}
+            className="group"
+            onClick={() => onSelect(book)}
+            flat
+          >
+            <div className="h-full flex flex-col">
+              {/* Book Cover — uniform 1:1 square across all devices with zero title cropping */}
+              {book.cover ? (
+                <div className="relative w-full aspect-square rounded-xl overflow-hidden mb-5 sm:mb-6 border border-white/[0.08] bg-black/30">
+                  <img
+                    src={book.cover}
+                    alt={book.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
+                  {book.badge && (
                     <span
-                      key={concept}
-                      className="inline-flex items-center justify-center px-4 py-2 text-[10px] font-mono uppercase tracking-wider rounded-full border text-[rgba(255,255,255,0.4)]"
-                      style={{
-                        borderColor: `${book.color}25`,
-                        backgroundColor: `${book.color}08`,
-                      }}
+                      className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border font-mono text-[9px] tracking-wider uppercase text-white/90"
+                      style={{ borderColor: `${book.color}55` }}
                     >
-                      {concept}
+                      {book.badge}
                     </span>
-                  ))}
+                  )}
                 </div>
+              ) : (
+                <MonographCoverFallback book={book} />
+              )}
 
-                {/* Audience */}
-                <p className="text-[10px] font-mono tracking-wider text-[rgba(255,255,255,0.2)] uppercase">
-                  For: {book.audience}
-                </p>
+              {/* Color accent bar */}
+              <div
+                className="w-10 h-1 rounded-full mb-4 transition-all duration-500 group-hover:w-16"
+                style={{ backgroundColor: book.color }}
+              />
+
+              {/* Title */}
+              <h3 className="font-serif text-xl sm:text-2xl font-light text-white/95 mb-2 leading-snug">
+                {book.title}
+              </h3>
+              <p className="text-sm text-white/50 italic mb-4">{book.subtitle}</p>
+
+              {/* Description */}
+              <p className="text-sm text-white/60 leading-relaxed mb-5 font-light flex-1">
+                {book.description}
+              </p>
+
+              {/* Key Concepts */}
+              <div className="flex flex-wrap gap-2 mb-4">
+                {book.keyConcepts.map((concept) => (
+                  <span
+                    key={concept}
+                    className="inline-flex items-center justify-center px-3 py-1 text-[10px] font-mono uppercase tracking-wider rounded-full border text-white/65"
+                    style={{
+                      borderColor: `${book.color}35`,
+                      backgroundColor: `${book.color}12`,
+                    }}
+                  >
+                    {concept}
+                  </span>
+                ))}
               </div>
-            </GlassCard>
-          ))}
-        </div>
+
+              {/* Audience */}
+              <p className="text-[10px] font-mono tracking-wider text-white/35 uppercase">
+                For: {book.audience}
+              </p>
+            </div>
+          </GlassCard>
+        ))}
       </div>
     </section>
   );

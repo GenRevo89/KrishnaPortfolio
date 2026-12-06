@@ -1,9 +1,11 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import Navigation from '@/components/layout/Navigation';
-import Footer from '@/components/layout/Footer';
 import ConwayBackground from '@/components/conway/ConwayBackground';
+import { SpatialProvider } from '@/components/spatial/SpatialContext';
+import SpatialStage from '@/components/spatial/SpatialStage';
+import ExploreHud from '@/components/spatial/ExploreHud';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -23,13 +25,21 @@ const playfair = Playfair_Display({
   display: 'swap',
 });
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#050809',
+  colorScheme: 'dark',
+};
+
 export const metadata: Metadata = {
   title: {
     default: 'Krishna Patel — Entrepreneur · Scientist · Author · Builder',
     template: '%s | Krishna Patel',
   },
   description:
-    'Polymathic serial entrepreneur and published author building at the intersection of technology, biology, and human systems. Founder of BasaltHQ, published in Current Biology, author of 8 books.',
+    'Polymathic serial entrepreneur and published author building at the intersection of technology, biology, and human systems. Founder of BasaltHQ, published in Current Biology and engrXiv (427 downloads), author of 24 books.',
   keywords: [
     'Krishna Patel',
     'BasaltHQ',
@@ -72,14 +82,13 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrains.variable} ${playfair.variable} dark`}
       suppressHydrationWarning
     >
-      <body className="font-sans antialiased flex flex-col h-screen overflow-hidden">
-        <ConwayBackground />
-        <Navigation />
-        <main className="absolute inset-0 opacity-0 pointer-events-none z-[-1]" aria-hidden="true">
-          {children}
-        </main>
-        <div className="flex-1 pointer-events-none" />
-        <Footer />
+      <body className="font-sans antialiased flex flex-col h-[100dvh] w-full overflow-hidden bg-[#050809] text-[#f0f2f5]">
+        <SpatialProvider>
+          <ConwayBackground />
+          <Navigation />
+          <SpatialStage>{children}</SpatialStage>
+          <ExploreHud />
+        </SpatialProvider>
       </body>
     </html>
   );

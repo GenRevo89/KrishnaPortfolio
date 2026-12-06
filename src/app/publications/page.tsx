@@ -4,7 +4,7 @@ import PublicationsContent from './PublicationsContent';
 export const metadata: Metadata = {
   title: 'Publications',
   description:
-    'Eight books spanning economics, phenomenology, organizational theory, and literature. Plus a Miltonic epic, a Bollywood screenplay, and a Current Biology publication.',
+    'Twenty-four books across The Utility Network, trade non-fiction, literary fiction, historical mystery, verse epics, and children’s literature — plus The Master Work Function preprint on engrXiv (427 downloads) and Current Biology.',
 };
 
 export default function PublicationsPage() {

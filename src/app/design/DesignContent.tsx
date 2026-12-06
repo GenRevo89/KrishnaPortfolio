@@ -69,9 +69,7 @@ const PROJECTS: DesignProject[] = [
       '/images/interior/IMG_2462.JPEG',
       '/images/interior/output_image.JPEG',
     ],
-    videos: [
-      '/images/interior/IMG_2462.mp4',
-    ],
+    videos: ['/images/interior/IMG_2462.mp4'],
   },
   {
     title: 'BasaltHQ Brand System',
@@ -130,9 +128,7 @@ const PROJECTS: DesignProject[] = [
     year: '2020 – Present',
     tags: ['Blender', 'Unreal Engine', 'Arch-Viz', 'Generative'],
     color: '#EC4899',
-    videos: [
-      '/images/design/animations/Episode1IntroHD_web.mp4',
-    ],
+    videos: ['/images/design/animations/Episode1IntroHD_web.mp4'],
   },
   {
     title: 'Vijay Amritraj Foundation Gala',
@@ -148,6 +144,7 @@ const PROJECTS: DesignProject[] = [
 export default function DesignContent() {
   const [filter, setFilter] = useState<Category>('All');
   const [selected, setSelected] = useState<DesignProject | null>(null);
+
   const filtered =
     filter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
 
@@ -160,98 +157,135 @@ export default function DesignContent() {
 
   return (
     <PagePane maxWidth="6xl">
-      <section className="section-padding pb-0">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeader
-            kicker="Design"
-            title="Visual & Creative Work"
-            subtitle="A decade of graphic design, film production, interior design, photography, and animation — from Bollywood to Blender."
-          />
-        </div>
-      </section>
+      <section className="section-padding pt-2 sm:pt-4 pb-0">
+        <SectionHeader
+          kicker="Design"
+          title="Visual & Creative Work"
+          subtitle="A decade of graphic design, film production, interior design, photography, and animation — from Bollywood to Blender."
+        />
 
-      <section className="section-padding">
-        <div className="max-w-5xl mx-auto">
-          {/* Filter tabs */}
-          <div className="flex flex-wrap gap-2 mb-12">
-            {CATEGORIES.map((cat) => (
+        {/* Filter tabs */}
+        <div className="flex flex-wrap gap-2 mb-6 sm:mb-8">
+          {CATEGORIES.map((cat) => {
+            const active = filter === cat;
+            return (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setFilter(cat)}
-                className={`
-                  px-6 py-2.5 rounded-lg text-sm font-light tracking-wide transition-all duration-300 border
-                  ${
-                    filter === cat
-                      ? 'border-accent/30 bg-accent/10 text-accent'
-                      : 'border-[rgba(255,255,255,0.06)] bg-[rgba(255,255,255,0.02)] text-[rgba(255,255,255,0.4)] hover:text-white/70 hover:border-[rgba(255,255,255,0.1)]'
-                  }
-                `}
+                className={`px-4 py-2 rounded-lg font-mono text-[10px] sm:text-[11px] tracking-wider uppercase transition-all duration-200 border cursor-pointer ${
+                  active
+                    ? 'border-[#0EA5E9]/50 bg-[#0EA5E9]/15 text-[#38bdf8]'
+                    : 'border-white/[0.07] bg-white/[0.02] text-white/45 hover:text-white/80 hover:border-white/15'
+                }`}
               >
                 {cat}
               </button>
-            ))}
-          </div>
+            );
+          })}
+        </div>
+      </section>
 
-          {/* Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((project, i) => (
+      <section className="section-padding pt-2 pb-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project, i) => {
+              const mediaCount =
+                (project.images?.length || 0) + (project.videos?.length || 0);
+              return (
                 <motion.div
                   key={project.title}
                   layout
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.4, delay: i * 0.04 }}
-                  className="cursor-pointer"
-                  onClick={() => setSelected(project)}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.32, delay: Math.min(i * 0.03, 0.2) }}
+                  className="h-full"
                 >
-                  <GlassCard className="h-full group" hover flat>
+                  <GlassCard
+                    delay={0}
+                    accentColor={project.color}
+                    className="h-full group"
+                    onClick={() => setSelected(project)}
+                    hover
+                    flat
+                  >
                     <div className="h-full flex flex-col">
-                      {/* Image — real photos or generative fallback */}
+                      {/* Media Preview */}
                       {project.images && project.images.length > 0 ? (
-                        <div className="relative w-full aspect-[3/2] rounded-lg overflow-hidden border border-[rgba(255,255,255,0.04)]">
+                        <div className="relative w-full aspect-[3/2] rounded-xl overflow-hidden border border-white/[0.08] bg-black/30">
                           <img
                             src={project.images[0]}
                             alt={project.title}
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            loading="lazy"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[rgba(5,5,5,0.5)] to-transparent" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                          {mediaCount > 1 && (
+                            <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 font-mono text-[10px] text-white/80">
+                              {mediaCount} items
+                            </span>
+                          )}
+                        </div>
+                      ) : project.videos && project.videos.length > 0 ? (
+                        <div className="relative w-full aspect-[3/2] rounded-xl overflow-hidden border border-white/[0.08] bg-black/40">
+                          <video
+                            src={project.videos[0]}
+                            muted
+                            playsInline
+                            preload="metadata"
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                          <div className="absolute inset-0 flex items-center justify-center">
+                            <div className="w-11 h-11 rounded-full bg-black/60 backdrop-blur-md border border-white/25 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                              <svg
+                                width="14"
+                                height="14"
+                                viewBox="0 0 16 16"
+                                fill="white"
+                                fillOpacity="0.85"
+                                aria-hidden="true"
+                              >
+                                <path d="M4 2l10 6-10 6V2z" />
+                              </svg>
+                            </div>
+                          </div>
                         </div>
                       ) : (
                         <DesignPlaceholder project={project} />
                       )}
 
                       {/* Content */}
-                      <div className="mt-6 flex-1 flex flex-col">
-                        <div className="flex items-center gap-3 mb-4">
+                      <div className="mt-5 flex-1 flex flex-col">
+                        <div className="flex items-center justify-between gap-2 mb-3">
                           <span
-                            className="inline-flex items-center justify-center px-3 py-2 text-[9px] font-mono uppercase tracking-wider rounded"
+                            className="inline-flex items-center justify-center px-2.5 py-1 text-[9px] font-mono uppercase tracking-wider rounded-md"
                             style={{
-                              backgroundColor: `${project.color}15`,
-                              color: `${project.color}aa`,
+                              backgroundColor: `${project.color}1e`,
+                              color: project.color,
                             }}
                           >
                             {project.category}
                           </span>
-                          <span className="font-mono text-[10px] text-[rgba(255,255,255,0.2)]">
+                          <span className="font-mono text-[10px] text-white/35">
                             {project.year}
                           </span>
                         </div>
 
-                        <h3 className="text-base font-medium text-white/90 mb-4 leading-snug">
+                        <h2 className="text-base sm:text-lg font-medium text-white/95 mb-2.5 leading-snug">
                           {project.title}
-                        </h3>
+                        </h2>
 
-                        <p className="text-xs text-[rgba(255,255,255,0.35)] leading-relaxed flex-1">
+                        <p className="text-xs sm:text-sm text-white/55 leading-relaxed font-light flex-1">
                           {project.description}
                         </p>
 
-                        <div className="mt-6 flex flex-wrap gap-2">
+                        <div className="mt-4 flex flex-wrap gap-1.5">
                           {project.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="inline-flex items-center justify-center px-3 py-2 text-[9px] font-mono uppercase tracking-wider rounded border border-[rgba(255,255,255,0.05)] text-[rgba(255,255,255,0.25)]"
+                              className="inline-flex items-center justify-center px-2.5 py-1 text-[9px] font-mono uppercase tracking-wider rounded-md border border-white/[0.07] bg-white/[0.02] text-white/45"
                             >
                               {tag}
                             </span>
@@ -261,9 +295,9 @@ export default function DesignContent() {
                     </div>
                   </GlassCard>
                 </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
+              );
+            })}
+          </AnimatePresence>
         </div>
       </section>
 
@@ -286,23 +320,26 @@ export default function DesignContent() {
 
 /** Unique generative visual per project */
 function DesignPlaceholder({ project }: { project: DesignProject }) {
-  const hash = project.title.split('').reduce((a, c, i) => a + c.charCodeAt(0) * (i + 1), 0);
+  const hash = project.title
+    .split('')
+    .reduce((a, c, i) => a + c.charCodeAt(0) * (i + 1), 0);
 
-  // Generate abstract composition
   const shapes = Array.from({ length: 6 }, (_, i) => ({
     x: ((hash * (i + 3) * 17) % 80) + 10,
     y: ((hash * (i + 5) * 23) % 60) + 20,
     size: ((hash * (i + 1) * 13) % 30) + 10,
-    opacity: 0.05 + ((hash * (i + 2) * 7) % 15) / 100,
+    opacity: 0.07 + ((hash * (i + 2) * 7) % 15) / 100,
     rotation: (hash * (i + 4) * 11) % 360,
   }));
 
   return (
-    <div
-      className="relative w-full aspect-[3/2] rounded-lg overflow-hidden border border-[rgba(255,255,255,0.04)] bg-[rgba(255,255,255,0.01)]"
-    >
-      {/* Abstract shapes */}
-      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <div className="relative w-full aspect-[3/2] rounded-xl overflow-hidden border border-white/[0.06] bg-white/[0.015]">
+      <svg
+        className="absolute inset-0 w-full h-full"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
         {shapes.map((s, i) => (
           <g key={i}>
             {i % 3 === 0 ? (
@@ -330,7 +367,7 @@ function DesignPlaceholder({ project }: { project: DesignProject }) {
                 x2={s.x + s.size}
                 y2={s.y + s.size / 3}
                 stroke={project.color}
-                strokeWidth="0.5"
+                strokeWidth="0.6"
                 opacity={s.opacity * 2}
               />
             )}
@@ -338,16 +375,18 @@ function DesignPlaceholder({ project }: { project: DesignProject }) {
         ))}
       </svg>
 
-      {/* Center label */}
       <div className="absolute inset-0 flex items-center justify-center">
         <div
-          className="inline-flex items-center justify-center px-6 py-2.5 rounded-lg border backdrop-blur-sm"
+          className="inline-flex items-center justify-center px-4 py-2 rounded-lg border backdrop-blur-sm"
           style={{
-            borderColor: `${project.color}15`,
-            backgroundColor: `rgba(5,5,5,0.6)`,
+            borderColor: `${project.color}30`,
+            backgroundColor: 'rgba(5,8,12,0.7)',
           }}
         >
-          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: `${project.color}60` }}>
+          <span
+            className="font-mono text-[10px] tracking-widest uppercase"
+            style={{ color: `${project.color}cc` }}
+          >
             {project.category}
           </span>
         </div>

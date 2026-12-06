@@ -6,25 +6,30 @@ import Image from 'next/image';
 import { DOMAIN_CARDS } from '@/data/content';
 import GlassCard from '@/components/ui/GlassCard';
 import PagePane from '@/components/ui/PagePane';
+import { useSpatial } from '@/components/spatial/SpatialContext';
 
 export default function HomePage() {
+  const { setExploreMode } = useSpatial();
+
   return (
     <PagePane maxWidth="7xl">
       {/* ─── HERO ─────────────────────────────────────────────── */}
       <section
         id="hero"
-        className="relative flex-1 overflow-hidden min-h-[60vh]"
+        className="relative overflow-hidden py-4 sm:py-8 md:py-12 min-h-[52vh] md:min-h-[58vh] flex items-center"
       >
-        {/* Left: Profile Image — fills the entire left half, fades at bottom */}
+        {/* Desktop Editorial Portrait — left half with feathered vignette mask */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 0.2 }}
-          className="absolute top-0 left-0 h-full hidden md:block"
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute inset-y-0 left-0 hidden md:block pointer-events-none"
           style={{
-            width: '50%',
-            maskImage: 'linear-gradient(to bottom, black 0%, black 50%, transparent 100%), linear-gradient(to right, black 0%, black 70%, transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 50%, transparent 100%), linear-gradient(to right, black 0%, black 70%, transparent 100%)',
+            width: '48%',
+            maskImage:
+              'linear-gradient(to bottom, black 0%, black 60%, transparent 100%), linear-gradient(to right, black 0%, black 72%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, black 0%, black 60%, transparent 100%), linear-gradient(to right, black 0%, black 72%, transparent 100%)',
             maskComposite: 'intersect',
             WebkitMaskComposite: 'destination-in',
           }}
@@ -33,31 +38,37 @@ export default function HomePage() {
             src="/images/profilepicture.png"
             alt="Krishna Patel"
             fill
+            sizes="(min-width: 768px) 42vw, 100vw"
             className="object-contain object-center"
             priority
           />
         </motion.div>
 
-        {/* Grid overlay for content alignment */}
-        <div className="relative z-10 w-full h-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center min-h-[60vh] px-6">
+        {/* Responsive Hero Content Grid */}
+        <div className="relative z-10 w-full grid grid-cols-1 md:grid-cols-12 items-center gap-8">
+          <div className="hidden md:block md:col-span-5 lg:col-span-6" />
 
-          {/* Left spacer (image is behind via absolute) */}
-          <div className="hidden md:block" />
-
-          {/* Right: Content */}
-          <div className="text-center md:text-left py-16 md:pl-12">
-            {/* Mobile-only profile image */}
+          <div className="md:col-span-7 lg:col-span-6 text-center md:text-left">
+            {/* Mobile & Compact Portrait */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="flex justify-center mb-10 md:hidden"
+              transition={{ duration: 0.65, delay: 0.08 }}
+              className="flex justify-center mb-6 sm:mb-8 md:hidden"
             >
-              <div className="relative w-[240px] h-[240px]">
+              <div
+                className="relative w-44 h-44 sm:w-56 sm:h-56"
+                style={{
+                  maskImage: 'radial-gradient(circle at 50% 45%, black 55%, transparent 100%)',
+                  WebkitMaskImage:
+                    'radial-gradient(circle at 50% 45%, black 55%, transparent 100%)',
+                }}
+              >
                 <Image
                   src="/images/profilepicture.png"
                   alt="Krishna Patel"
                   fill
+                  sizes="224px"
                   className="object-contain"
                   priority
                 />
@@ -66,158 +77,186 @@ export default function HomePage() {
 
             {/* Micro kicker */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="mb-6"
+              transition={{ duration: 0.45, delay: 0.12 }}
+              className="mb-4 sm:mb-5"
             >
-              <span className="font-mono text-[10px] sm:text-xs tracking-[0.3em] uppercase text-[rgba(255,255,255,0.3)]">
-                ◈&nbsp;&nbsp;Portfolio&nbsp;&nbsp;◈
+              <span className="font-mono text-[10px] sm:text-xs tracking-[0.28em] uppercase text-white/40">
+                ◈&nbsp;&nbsp;The Informational Substrate&nbsp;&nbsp;◈
               </span>
             </motion.div>
 
             {/* Name */}
             <motion.h1
-              initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
+              initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif text-5xl sm:text-7xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[1.1]"
+              transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-light tracking-tight leading-[1.06]"
             >
               <span className="text-gradient">Krishna</span>
               <br />
-              <span className="text-white/90">Patel</span>
+              <span className="text-white/95">Patel</span>
             </motion.h1>
 
             {/* Tagline */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.0 }}
-              className="mt-6 md:mt-8"
+              transition={{ duration: 0.55, delay: 0.3 }}
+              className="mt-5 sm:mt-6 font-mono text-[10px] sm:text-xs md:text-sm tracking-[0.16em] uppercase text-white/55"
             >
-              <p className="font-mono text-[11px] sm:text-sm tracking-[0.15em] uppercase text-[rgba(255,255,255,0.4)]">
-                Entrepreneur&ensp;·&ensp;Scientist&ensp;·&ensp;Author&ensp;·&ensp;Builder
-              </p>
-            </motion.div>
+              Entrepreneur&ensp;·&ensp;Scientist&ensp;·&ensp;Author&ensp;·&ensp;Builder
+            </motion.p>
 
             {/* Subtitle */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.3 }}
-              className="mt-5 text-base sm:text-lg text-[rgba(255,255,255,0.35)] font-light leading-relaxed max-w-lg"
+              transition={{ duration: 0.55, delay: 0.4 }}
+              className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-white/55 font-light leading-relaxed max-w-lg mx-auto md:mx-0"
             >
               Building at the intersection of technology, biology, and human systems.
-              <br className="hidden sm:block" />
-              <span className="text-[rgba(255,255,255,0.2)]">
-                Published in <span className="italic text-[rgba(255,255,255,0.4)]">Current Biology</span>. Eight books. Serial founder.
+              <br className="hidden sm:block" />{' '}
+              <span className="text-white/40">
+                Published in <span className="italic text-white/70">Current Biology</span> &amp;{' '}
+                <a
+                  href="https://engrxiv.org/preprint/view/4530"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent/80 hover:text-accent underline decoration-accent/30 underline-offset-4 transition-colors"
+                >
+                  engrXiv (427 downloads)
+                </a>
+                . 24 books. Serial founder.
               </span>
             </motion.p>
 
-            {/* CTA */}
+            {/* CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.6 }}
-              className="mt-8 flex items-center justify-center md:justify-start gap-4"
+              transition={{ duration: 0.55, delay: 0.5 }}
+              className="mt-7 sm:mt-9 flex flex-wrap items-center justify-center md:justify-start gap-3"
             >
               <Link
                 href="/research"
-                className="group px-6 py-4 rounded-xl border border-accent/30 bg-accent/5 text-accent text-sm font-light tracking-wide hover:bg-accent/10 hover:border-accent/50 transition-all duration-400 flex items-center gap-2"
+                className="group px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-accent/40 bg-accent/10 text-accent text-sm font-light tracking-wide hover:bg-accent/18 hover:border-accent/65 transition-all duration-300 inline-flex items-center gap-2"
               >
                 Explore My Work
-                <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
+                <span className="group-hover:translate-x-1 transition-transform duration-300">
+                  →
+                </span>
               </Link>
               <Link
                 href="/about"
-                className="px-6 py-4 rounded-xl border border-[rgba(255,255,255,0.06)] text-[rgba(255,255,255,0.4)] text-sm font-light tracking-wide hover:text-white/70 hover:border-[rgba(255,255,255,0.12)] transition-all duration-400"
+                className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-white/10 bg-white/[0.02] text-white/65 text-sm font-light tracking-wide hover:text-white hover:border-white/25 hover:bg-white/[0.05] transition-all duration-300"
               >
                 About Me
               </Link>
+              <button
+                type="button"
+                onClick={() => setExploreMode(true)}
+                className="px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl border border-white/[0.08] text-white/50 text-xs font-mono tracking-[0.16em] uppercase hover:text-accent hover:border-accent/35 hover:bg-accent/[0.06] transition-all duration-300 cursor-pointer"
+              >
+                3D World ↗
+              </button>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* ─── DOMAIN GRID ──────────────────────────────────────── */}
-      <section className="relative z-10 section-padding">
-        <div className="max-w-7xl mx-auto">
-          {/* Decorative divider */}
-          <div className="w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent mb-16" />
+      <section className="relative z-10 section-padding pb-4">
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent mb-10 sm:mb-14" />
 
-          {/* Section kicker */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-24"
-          >
-            <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[rgba(255,255,255,0.25)]">
-              Domains of Practice
-            </span>
-            <div className="mt-4 mx-auto flex items-center justify-center gap-3" style={{ marginBottom: '120px' }}>
-              <div className="w-12 h-px bg-gradient-to-r from-transparent to-accent/30" />
-              <div className="w-1.5 h-1.5 border border-accent/30 rotate-45" />
-              <div className="w-12 h-px bg-gradient-to-l from-transparent to-accent/30" />
-            </div>
-          </motion.div>
-
-          {/* Grid */}
-          <div className="grid gap-8" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
-            {DOMAIN_CARDS.map((card, i) => (
-              <GlassCard key={card.href} delay={0.1 + i * 0.08} className="group" flat>
-                <Link href={card.href} className="block h-full">
-                  {/* Icon */}
-                  <div
-                    className="w-12 h-12 rounded-xl border flex items-center justify-center text-xl mb-8 transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg"
-                    style={{
-                      borderColor: `${card.accent}30`,
-                      color: card.accent,
-                      backgroundColor: `${card.accent}08`,
-                    }}
-                  >
-                    {card.icon}
-                  </div>
-
-                  {/* Content */}
-                  <h3 className="text-xl font-semibold text-white/90 mb-3 tracking-wide">
-                    {card.title}
-                  </h3>
-                  <p className="text-sm text-[rgba(255,255,255,0.35)] font-light leading-loose">
-                    {card.subtitle}
-                  </p>
-
-                  {/* Arrow */}
-                  <div className="mt-8 flex items-center gap-3 text-[rgba(255,255,255,0.15)] group-hover:text-accent transition-colors duration-300">
-                    <div className="w-8 h-px bg-current" />
-                    <span className="text-sm group-hover:translate-x-1 transition-transform duration-300">→</span>
-                  </div>
-                </Link>
-              </GlassCard>
-            ))}
+        {/* Section kicker */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-10 sm:mb-14"
+        >
+          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.3em] uppercase text-white/40">
+            Domains of Practice
+          </span>
+          <div className="mt-4 mx-auto flex items-center justify-center gap-3">
+            <div className="w-12 h-px bg-gradient-to-r from-transparent to-accent/40" />
+            <div className="w-1.5 h-1.5 border border-accent/40 rotate-45" />
+            <div className="w-12 h-px bg-gradient-to-l from-transparent to-accent/40" />
           </div>
+        </motion.div>
 
-          {/* Philosophy quote */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="w-full flex flex-col items-center"
-            style={{ marginTop: '180px', paddingBottom: '160px' }}
-          >
-            <div className="w-3/4 h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent mb-16" />
-            <blockquote className="font-serif text-lg md:text-xl lg:text-2xl font-light text-[rgba(255,255,255,0.5)] leading-relaxed italic text-center px-8">
-              &ldquo;The universe is a fundamental informational process evolving toward states of agency
-              and self-awareness through criticality and phase transitions.&rdquo;
-            </blockquote>
-            <p className="mt-6 font-mono text-[9px] tracking-[0.25em] uppercase text-[rgba(255,255,255,0.2)] text-center">
-              — Theory of Intentionality
-            </p>
-            <div className="w-3/4 h-px bg-gradient-to-r from-transparent via-accent/10 to-transparent mt-16" style={{ marginBottom: '100px' }} />
-          </motion.div>
+        {/* Responsive Domain Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {DOMAIN_CARDS.map((card, i) => (
+            <GlassCard
+              key={card.href}
+              delay={0.05 + i * 0.05}
+              accentColor={card.accent}
+              className="group"
+              flat
+            >
+              <Link href={card.href} className="flex flex-col h-full">
+                {/* Icon */}
+                <div
+                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl border flex items-center justify-center text-lg sm:text-xl mb-5 sm:mb-6 transition-all duration-500 group-hover:scale-110"
+                  style={{
+                    borderColor: `${card.accent}40`,
+                    color: card.accent,
+                    backgroundColor: `${card.accent}12`,
+                  }}
+                >
+                  {card.icon}
+                </div>
+
+                {/* Content */}
+                <h2 className="text-lg sm:text-xl font-semibold text-white/95 mb-2 tracking-wide">
+                  {card.title}
+                </h2>
+                <p className="text-sm text-white/50 font-light leading-relaxed flex-1">
+                  {card.subtitle}
+                </p>
+
+                {/* Arrow */}
+                <div
+                  className="mt-6 flex items-center gap-3 text-white/25 transition-colors duration-300 group-hover:text-white/85"
+                >
+                  <div
+                    className="w-8 h-px transition-all duration-300 group-hover:w-12"
+                    style={{ backgroundColor: card.accent }}
+                  />
+                  <span
+                    className="text-sm group-hover:translate-x-1 transition-transform duration-300"
+                    style={{ color: card.accent }}
+                  >
+                    →
+                  </span>
+                </div>
+              </Link>
+            </GlassCard>
+          ))}
         </div>
+
+        {/* Philosophy quote */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.65, delay: 0.1 }}
+          className="w-full max-w-3xl mx-auto flex flex-col items-center mt-14 sm:mt-20 md:mt-24 pt-4"
+        >
+          <div className="w-2/3 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent mb-8 sm:mb-10" />
+          <blockquote className="font-serif text-base sm:text-lg md:text-xl lg:text-2xl font-light text-white/65 leading-relaxed italic text-center px-2 sm:px-6">
+            &ldquo;The universe is a fundamental informational process evolving toward states of
+            agency and self-awareness through criticality and phase transitions.&rdquo;
+          </blockquote>
+          <p className="mt-4 sm:mt-5 font-mono text-[10px] tracking-[0.25em] uppercase text-white/35 text-center">
+            — Theory of Intentionality
+          </p>
+          <div className="w-2/3 h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent mt-8 sm:mt-10" />
+        </motion.div>
       </section>
     </PagePane>
   );

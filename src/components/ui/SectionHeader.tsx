@@ -2,6 +2,7 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import { useSpatial } from '@/components/spatial/SpatialContext';
 
 interface SectionHeaderProps {
   kicker?: string;
@@ -18,38 +19,51 @@ export default function SectionHeader({
   align = 'left',
   className = '',
 }: SectionHeaderProps) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.05 });
+  const { activeWaypoint } = useSpatial();
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 18 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className={`mb-24 ${align === 'center' ? 'text-center' : ''} ${className}`}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      className={`mb-10 sm:mb-14 md:mb-16 ${align === 'center' ? 'text-center' : ''} ${className}`}
     >
       {kicker && (
-        <span className="micro-kicker block mb-4 tracking-[0.25em]">{kicker}</span>
+        <span
+          className="micro-kicker block mb-3 sm:mb-4 tracking-[0.25em]"
+          style={{ color: activeWaypoint.accent }}
+        >
+          {kicker}
+        </span>
       )}
-      <h2
-        className={`
-          font-serif text-4xl md:text-5xl lg:text-6xl font-light tracking-tight
-          leading-[1.1]
-        `}
-      >
+      <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.1] text-white/95">
         {title}
-      </h2>
+      </h1>
       {subtitle && (
-        <p className="mt-6 text-[rgba(255,255,255,0.5)] text-lg md:text-xl max-w-2xl leading-relaxed font-light">
+        <p
+          className={`mt-4 sm:mt-5 text-white/55 text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed font-light ${
+            align === 'center' ? 'mx-auto' : ''
+          }`}
+        >
           {subtitle}
         </p>
       )}
-      {/* Decorative line */}
-      <div className={`mt-8 flex items-center gap-3 ${align === 'center' ? 'justify-center' : ''}`}>
-        <div className="w-8 h-px bg-accent" />
-        <div className="w-2 h-2 border border-accent rotate-45" />
-        <div className="w-16 h-px bg-gradient-to-r from-accent to-transparent" />
+      {/* Decorative accent geometry */}
+      <div className={`mt-6 sm:mt-8 flex items-center gap-3 ${align === 'center' ? 'justify-center' : ''}`}>
+        <div className="w-8 h-px" style={{ backgroundColor: activeWaypoint.accent }} />
+        <div
+          className="w-2 h-2 border rotate-45"
+          style={{ borderColor: activeWaypoint.accent }}
+        />
+        <div
+          className="w-16 h-px"
+          style={{
+            background: `linear-gradient(90deg, ${activeWaypoint.accent}, transparent)`,
+          }}
+        />
       </div>
     </motion.div>
   );

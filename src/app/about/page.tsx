@@ -4,7 +4,7 @@ import AboutContent from './AboutContent';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Krishna Patel — polymathic serial entrepreneur with dual Summa Cum Laude degrees in Biochemistry and English, PhD research in ME/Neuroscience, and 8 published books.',
+    'Krishna Patel — polymathic serial entrepreneur with dual Summa Cum Laude degrees in Biochemistry and English, PhD research in ME/Neuroscience, Current Biology & engrXiv publications, and 24 books.',
 };
 
 export default function AboutPage() {

@@ -17,7 +17,189 @@ export interface Venture {
   category: 'tech' | 'science' | 'media' | 'agriculture' | 'energy';
   image?: string;
   link?: string;
+  accent: string;
+  secondaryAccent?: string;
 }
+
+export interface BasaltSuiteApp {
+  id: string;
+  name: string;
+  suffix: string;
+  kicker: string;
+  tagline: string;
+  description: string;
+  details: string[];
+  tags: string[];
+  shield: string;
+  url: string;
+  accent: string;
+  secondaryAccent?: string;
+  badge?: string;
+}
+
+export const BASALT_SUITE_APPS: BasaltSuiteApp[] = [
+  {
+    id: 'aegis',
+    name: 'BasaltAegis',
+    suffix: 'AEGIS',
+    kicker: 'Post-Quantum Security',
+    tagline: 'Sovereign Post-Quantum Cybersecurity & Autonomous Intervention',
+    description:
+      'Zero-dependency security control plane and AI firewall protecting apps, wallets, and agents with NIST FIPS 203/204/205 cryptography and six mathematical defense engines.',
+    details: [
+      'Zero third-party runtime dependencies; implements NIST FIPS 203 (ML-KEM-512/768/1024), IETF X-Wing, FIPS 204 (ML-DSA-87), and stateless FIPS 205 (SLH-DSA) under strict NSA CNSA 2.0 mode.',
+      'Six mathematical defense engines: Ollivier-Ricci spectral lateral-pivot graphs, Ising-TAP susceptibility, Hawkes-Ville supermartingales, C2 periodograms, Control Barrier QP + Biba/Bell-LaPadula AI tool firewalls, and 18-decimal BigInt Noether settlement verification.',
+      'RFC 10024 TLS 1.3 PQC wire prober, CycloneDX v1.6 CBOM, Mosca (X + Y > Z) HNDL risk engine, 10 compliance frameworks, 6 autonomous SOAR playbooks, 90 MCP tools, and 7 zero-dependency SDKs.',
+      '1-command White-Glove Sovereign Enclave provisioner with blinded AEGIS-SHAMIR-V2 threshold key escrow plus an integrated Cyber Academy, CTF range, and Tri-Shield PQC certifications.',
+    ],
+    tags: ['NIST PQC', 'Zero-Dep', 'AI Firewall', 'Control Barriers', 'MCP', 'SOC'],
+    shield: '/images/basalthq/shields/aegis.png',
+    url: 'https://aegis.basalthq.com',
+    accent: '#34F5A6',
+    secondaryAccent: '#22D3EE',
+    badge: 'NEW · v9.0',
+  },
+  {
+    id: 'erp',
+    name: 'BasaltERP',
+    suffix: 'ERP',
+    kicker: 'Universal ERP',
+    tagline: 'AI-Assisted Universal ERP & Varuni Module Builder',
+    description:
+      'Modular business operations platform pairing industry-specific ERP workflows with the Varuni AI builder for finance, inventory, HR, and real-time analytics.',
+    details: [
+      'Multi-tenant operational core uniting general ledger accounting, inventory management, procurement, payroll, and supply chain telemetry.',
+      'Varuni AI module builder generates tailored operational screens, schemas, and automations for vertical-specific Main Street workflows.',
+      'Real-time bidirectional synchronization with BasaltCRM, BasaltSurge commerce settlement, and BasaltEcho voice interfaces.',
+      'Built on Next.js, TypeScript, and MongoDB with fine-grained role-based access control and audit logging.',
+    ],
+    tags: ['Varuni AI', 'ERP', 'Accounting', 'Inventory', 'Next.js'],
+    shield: '/images/basalthq/shields/erp.png',
+    url: 'https://erp.basalthq.com',
+    accent: '#2BFFF8',
+    secondaryAccent: '#0EA5E9',
+  },
+  {
+    id: 'crm',
+    name: 'BasaltCRM',
+    suffix: 'CRM',
+    kicker: 'Sales Intelligence',
+    tagline: 'AI-First Customer & Pipeline Intelligence',
+    description:
+      'Autonomous lead discovery, outbound sales agents, deal pipeline orchestration, and customer intelligence engineered for high-velocity teams.',
+    details: [
+      'Multi-agent AutoGen v0.4 pipelines automate account research, lead enrichment, outreach drafting, and follow-up cadences.',
+      'Unified customer graph links email, voice transcripts, invoicing, and support history across every account.',
+      'Real-time forecasting dashboards, custom pipeline stages, and direct integration with BasaltEcho AI voice reps.',
+      'Protected inline by BasaltAegis tenant PII confidentiality policies and session-epoch enforcement.',
+    ],
+    tags: ['AutoGen v0.4', 'Sales Agents', 'Pipelines', 'Enrichment'],
+    shield: '/images/basalthq/shields/crm.png',
+    url: 'https://crm.basalthq.com',
+    accent: '#06B6D4',
+    secondaryAccent: '#52E6DF',
+  },
+  {
+    id: 'echo',
+    name: 'BasaltEcho',
+    suffix: 'ECHO',
+    kicker: 'Voice AI',
+    tagline: 'Enterprise Voice AI & Real-Time WebRTC Agents',
+    description:
+      'Low-latency voice agents for customer service, meetings, and live streams with native Base micro-billing and direct ERP/CRM tool calling.',
+    details: [
+      'Sub-second conversational audio pipelines built over WebRTC for inbound support desks, outbound qualification, and live meeting participation.',
+      'Function-calling bridges let voice agents query inventory, book appointments, update CRM records, and trigger workflows live on calls.',
+      'Metered usage with native Base USDC micro-billing alongside standard enterprise invoicing.',
+      'Customizable voice personas, multilingual routing, and structured post-call summaries with transcript search.',
+    ],
+    tags: ['WebRTC', 'Voice AI', 'Base Micro-Billing', 'Tool Calling'],
+    shield: '/images/basalthq/shields/echo.png',
+    url: 'https://echo.basalthq.com',
+    accent: '#FFC029',
+    secondaryAccent: '#F59E0B',
+  },
+  {
+    id: 'surge',
+    name: 'BasaltSurge',
+    suffix: 'SURGE',
+    kicker: 'Web3 Commerce',
+    tagline: 'Web3-Native Payments & 90+ Chain Settlement',
+    description:
+      'Non-custodial merchant commerce protocol supporting crypto and USDC x402 checkout, instant settlement, and routing across 90+ blockchain networks.',
+    details: [
+      'Accepts stablecoin and multi-chain digital asset payments across 90+ networks with instant merchant settlement and x402 programmatic billing.',
+      'Noether conservation verification ensures exact atomic accounting across merchant shares, partner splits, reserves, and network fees.',
+      'Drop-in checkout embeds, point-of-sale portals, and real-time ledger reconciliation into BasaltERP.',
+      'Engineered with Solidity, Thirdweb, and Base settlement rails for low-fee global commerce.',
+    ],
+    tags: ['Solidity', 'x402', 'Base USDC', '90+ Chains', 'Settlement'],
+    shield: '/images/basalthq/shields/surge.png',
+    url: 'https://surge.basalthq.com',
+    accent: '#35FF7C',
+    secondaryAccent: '#FF8157',
+  },
+  {
+    id: 'vigil',
+    name: 'BasaltVigil',
+    suffix: 'VIGIL',
+    kicker: 'Legal Operations',
+    tagline: 'Multi-Agent AI Legal Intelligence & Governance',
+    description:
+      'AI legal operations platform for contract drafting, corporate governance, regulatory compliance, and tokenized securities workflows.',
+    details: [
+      'Multi-agent review pipelines analyze redlines, surface clause risk, and assemble structured contract packages from verified templates.',
+      'Tracks corporate bylaws, board resolutions, cap tables, and tokenized securities compliance in one auditable workspace.',
+      'Continuous regulatory monitoring maps policy changes directly to affected agreements and operational controls.',
+      'Integrates cryptographic audit trails and role-scoped document rooms for counsel and executives.',
+    ],
+    tags: ['Legal AI', 'Governance', 'Contracts', 'Compliance'],
+    shield: '/images/basalthq/shields/vigil.png',
+    url: 'https://vigil.basalthq.com',
+    accent: '#FF616C',
+    secondaryAccent: '#FB7185',
+  },
+  {
+    id: 'onyx',
+    name: 'BasaltOnyx',
+    suffix: 'ONYX',
+    kicker: 'Social Intelligence',
+    tagline: 'Autonomous Social Intelligence & Browser Agents',
+    description:
+      'Agent fleet that monitors industry conversations, schedules multi-channel publishing, operates browser workflows, and builds audience reach.',
+    details: [
+      'Autonomous browser and API agents track market signals, competitor launches, and narrative trends across social platforms.',
+      'Coordinates campaign calendars, tailored visual media generation, and engagement workflows from a unified queue.',
+      'Feeds high-intent social signals directly into BasaltCRM pipelines for rapid account follow-up.',
+      'Built with strict rate governance, brand voice rules, and approval gates for enterprise teams.',
+    ],
+    tags: ['Browser Agents', 'Social AI', 'Campaigns', 'Analytics'],
+    shield: '/images/basalthq/shields/onyx.png',
+    url: 'https://onyx.basalthq.com',
+    accent: '#C3A0FF',
+    secondaryAccent: '#B24DFF',
+  },
+  {
+    id: 'cms',
+    name: 'BasaltCMS',
+    suffix: 'CMS',
+    kicker: 'Content Command',
+    tagline: 'AI-Voice Content & Visual Publishing Platform',
+    description:
+      'Unified content command center for managing websites, media libraries, documentation, forms, and voice-directed publishing.',
+    details: [
+      'Centralizes pages, structured collections, media assets, forms, and documentation portals under one headless and visual editor.',
+      'Voice-directed authoring lets teams draft, revise, and publish updates hands-free using integrated AI assistants.',
+      'Supports multi-site publishing, custom brand themes, and edge-cached delivery for sub-second page loads.',
+      'Connects directly to BasaltCRM lead forms and BasaltOnyx distribution schedules.',
+    ],
+    tags: ['Headless CMS', 'Voice Authoring', 'Publishing', 'Media'],
+    shield: '/images/basalthq/shields/cms.png',
+    url: 'https://cms.basalthq.com',
+    accent: '#B7A5FF',
+    secondaryAccent: '#4DD9CF',
+  },
+];
 
 export const VENTURES: Venture[] = [
   {
@@ -31,32 +213,57 @@ export const VENTURES: Venture[] = [
     details: [
       'Architected and implemented the technical foundation for a decentralized Network State, overseeing 10+ active subsidiaries.',
       'Authored the complete codebase for proprietary blockchain resource management protocols and digital governance frameworks.',
-      'Published and distributed "The Utility Network" book series (8 volumes) establishing the theoretical physics and economics of the ecosystem.',
+      'Published and distributed "The Utility Network" book series (9 volumes) alongside trade non-fiction, fiction, epic verse, and children\'s books across the ecosystem.',
       'Actively maintain an ecosystem of over 60 GitHub repositories across all enterprise and Web3 subsidiaries.',
     ],
     tags: ['Blockchain', 'Infrastructure', 'Network State', 'Publishing', 'Holding Company'],
     featured: true,
     category: 'tech',
     link: 'https://theutilitycompany.co',
+    accent: '#F54029',
+    secondaryAccent: '#FF7A59',
   },
   {
     name: 'BasaltHQ',
-    image: 'https://storage.googleapis.com/tgl_cdn/images/Medallions/BasaltM.png',
+    image: '/images/basalthq/shields/hq.png',
     role: 'Founder & Chairman',
     period: '2023 – Present',
     location: 'Albuquerque, NM',
     description:
-      'AI-Assisted Universal ERP Platform empowering Main Street with Fortune 500 technology. Four integrated products serving diverse business verticals.',
+      'AI-Assisted Universal Enterprise Platform empowering Main Street with Fortune 500 software. Eight specialized applications spanning ERP, CRM, Voice AI, Web3 commerce, legal operations, content, social intelligence, and post-quantum security (BasaltAegis).',
     details: [
       'Engineered the entire multi-tenant SaaS architecture from scratch using Next.js, MongoDB, and Tailwind CSS.',
       'Built production-grade multi-agent AI systems (AutoGen v0.4) and low-latency WebRTC voice agents for enterprise ERP/CRM.',
-      'Developed and deployed the BasaltSurge Web3 commerce protocol and BasaltVigil AI legal-ops platform.',
-      'Single-handedly manage the continuous integration and full-stack deployment pipelines across the entire product suite.',
+      'Developed and deployed the BasaltSurge Web3 commerce protocol, BasaltVigil AI legal-ops platform, and BasaltAegis v9.0 zero-dependency post-quantum security control plane.',
+      'Co-manage the continuous integration and full-stack deployment pipelines across the entire product suite as CTO with my Co-Founder/CEO, Eric Turner.',
     ],
-    tags: ['Next.js', 'AutoGen v0.4', 'WebRTC', 'MongoDB', 'Solidity', 'Thirdweb'],
+    tags: ['Next.js', 'AutoGen v0.4', 'WebRTC', 'NIST PQC', 'Solidity', 'MongoDB'],
     featured: true,
     category: 'tech',
     link: 'https://basalthq.com',
+    accent: '#119DFF',
+    secondaryAccent: '#FF6B00',
+  },
+  {
+    name: 'LuminaPMS + Companion',
+    image: '/images/medallions/lumina.png',
+    role: 'Founder & Chief Architect',
+    period: '2024 – Present',
+    location: 'Albuquerque, NM',
+    description:
+      'Unified hospitality operating platform engineered in two deployment modes: a Companion Overlay running alongside mandated franchise PMS platforms (HotelKey + G6 Grow for Motel 6/Studio 6 and ChoiceADVANTAGE for all 22 Choice Hotels & Radisson Americas flags) and a Standalone Cloud PMS for independent and extended-stay properties.',
+    details: [
+      'Built a 15-minute Revenue Autopilot that evaluates comp-set rates, occupancy, and booking pace under strict owner-configured price floors, ceilings, and max-change guardrails (Shadow, Recommend, and Autopilot modes).',
+      'Engineered 6-language frontline QR/PIN shift kiosks (English, Spanish, Hindi, Gujarati, Modern Standard Arabic, and Sudanese Arabic with RTL support) for housekeeping, preventative maintenance, and Team Quests gamification.',
+      'Architected a living Property Digital Twin with interactive floorplans, Tape Chart reservations, multi-window folios, automated 28/30-day extended-stay tax exemptions, and automated night audit closeout packets.',
+      'Integrated Channex-certified 2-way OTA channel synchronization, smart IoT hardware controls, passport scanning, and role-specific operational modules (GM Command, FDUltra, HKUltra, MUltra).',
+    ],
+    tags: ['Cloud PMS', 'Companion Overlay', 'Revenue Autopilot', 'HotelKey / Choice', '6-Language RTL', 'Channex OTA'],
+    featured: true,
+    category: 'tech',
+    link: 'https://luminapms.com',
+    accent: '#7B9E78',
+    secondaryAccent: '#D8CEB2',
   },
   {
     name: 'Imursi Ethomics, LLC',
@@ -75,6 +282,8 @@ export const VENTURES: Venture[] = [
     tags: ['Ethoscope', 'PiVR', 'Python', 'Raspberry Pi', 'R', 'Rethomics'],
     featured: true,
     category: 'science',
+    accent: '#00B4FF',
+    secondaryAccent: '#22D3EE',
   },
   {
     name: 'Requiem Electric, LLC',
@@ -93,6 +302,8 @@ export const VENTURES: Venture[] = [
     featured: false,
     category: 'energy',
     link: 'https://theutilitycompany.co/requiem-electric',
+    accent: '#FACC15',
+    secondaryAccent: '#F59E0B',
   },
   {
     name: 'Cornucopia Robotics',
@@ -111,6 +322,8 @@ export const VENTURES: Venture[] = [
     featured: false,
     category: 'agriculture',
     link: 'https://theutilitycompany.co/cornucopia-robotics',
+    accent: '#E13895',
+    secondaryAccent: '#C026D3',
   },
   {
     name: 'The Loch Ness Botanical Society',
@@ -129,6 +342,8 @@ export const VENTURES: Venture[] = [
     featured: false,
     category: 'agriculture',
     link: 'https://thelochnessbotanicalsociety.com',
+    accent: '#58D628',
+    secondaryAccent: '#2AA8F2',
   },
   {
     name: 'The Graine Ledger, LLC',
@@ -147,6 +362,8 @@ export const VENTURES: Venture[] = [
     featured: false,
     category: 'science',
     link: 'https://thegraineledger.com',
+    accent: '#F59E0B',
+    secondaryAccent: '#D97706',
   },
   {
     name: "Teacher's Pet LLC",
@@ -165,6 +382,8 @@ export const VENTURES: Venture[] = [
     featured: false,
     category: 'tech',
     link: 'https://software4teachers.com',
+    accent: '#E25343',
+    secondaryAccent: '#4E7A5B',
   },
   {
     name: 'Arthaneeti',
@@ -183,6 +402,8 @@ export const VENTURES: Venture[] = [
     featured: false,
     category: 'tech',
     link: 'https://arthaneeti.org',
+    accent: '#3B82F6',
+    secondaryAccent: '#38BDF8',
   },
   {
     name: 'Osiris Protocol',
@@ -202,6 +423,8 @@ export const VENTURES: Venture[] = [
     featured: false,
     category: 'tech',
     link: 'https://osirisprotocol.org',
+    accent: '#A855F7',
+    secondaryAccent: '#7C3AED',
   },
   {
     name: 'Vulcan Forge',
@@ -220,6 +443,8 @@ export const VENTURES: Venture[] = [
     featured: false,
     category: 'tech',
     link: 'https://theutilitycompany.co/vulcan-forge',
+    accent: '#FF6B1A',
+    secondaryAccent: '#38BDF8',
   },
   {
     name: 'Elysium Athletica',
@@ -238,6 +463,8 @@ export const VENTURES: Venture[] = [
     featured: false,
     category: 'tech',
     link: 'https://theutilitycompany.co/elysium-athletica',
+    accent: '#E84A36',
+    secondaryAccent: '#1CA392',
   },
   {
     name: 'DigiBazaar',
@@ -256,6 +483,8 @@ export const VENTURES: Venture[] = [
     featured: false,
     category: 'tech',
     link: 'https://theutilitycompany.co/digibazaar',
+    accent: '#E387BC',
+    secondaryAccent: '#F0523E',
   },
   {
     name: 'Hyperion Realty',
@@ -274,6 +503,8 @@ export const VENTURES: Venture[] = [
     featured: false,
     category: 'tech',
     link: 'https://hyperion.theutilitycompany.co',
+    accent: '#D4AF37',
+    secondaryAccent: '#F5C451',
   },
 ];
 
@@ -358,27 +589,43 @@ export const MEDIA_ENTRIES: MediaEntry[] = [
 export interface Publication {
   title: string;
   subtitle: string;
-  series: 'utility-network' | 'meditations' | 'cinema' | 'epic' | 'academic';
+  series:
+    | 'utility-network'
+    | 'non-fiction'
+    | 'fiction'
+    | 'meditations'
+    | 'epic'
+    | 'childrens'
+    | 'cinema';
   description: string;
   keyConcepts: string[];
   audience: string;
   color: string;
   cover?: string;
   link?: string;
+  linkLabel?: string;
+  secondaryLink?: string;
+  secondaryLinkLabel?: string;
+  badge?: string;
 }
 
 export const PUBLICATIONS: Publication[] = [
+  // ── THE UTILITY NETWORK ──────────────────────────────────────
   {
     title: 'The Master Work Function',
     cover: '/images/covers/master-work-function.jpeg',
     subtitle: 'A Scalar Potential for Hybrid Human–Machine Meaningful Work',
     series: 'utility-network',
     description:
-      'A comprehensive technical treatise synthesizing mathematical economics, control theory, and philosophy to derive a scalar potential for Meaningful Work. Presents a 10-dimensional state space model for optimizing human-AI coexistence.',
+      'A technical treatise synthesizing mathematical economics, control theory, and nonequilibrium thermodynamics to derive a scalar potential for meaningful work in hybrid human-AI systems. Accompanied by the open-access engrXiv preprint (427 downloads).',
     keyConcepts: ['Scalar Potential Theory', 'Hybrid Optimization', 'Mechanism Design'],
     audience: 'Economists, Systems Engineers, AI Researchers',
     color: '#3DD8B0',
-    link: 'https://shop.theutilitycompany.co',
+    link: 'https://www.amazon.com/dp/B0G87BZ2J8',
+    linkLabel: 'Amazon Kindle',
+    secondaryLink: 'https://engrxiv.org/preprint/view/4530',
+    secondaryLinkLabel: 'engrXiv Paper · 427 Downloads',
+    badge: 'Kindle + engrXiv (427 Downloads)',
   },
   {
     title: 'The Work Worth Doing',
@@ -386,11 +633,13 @@ export const PUBLICATIONS: Publication[] = [
     subtitle: 'A Book for Everyone About Meaningful Work in the Age of AI',
     series: 'utility-network',
     description:
-      'Translates The Master Work Function into a practical manifesto for every professional navigating the AI revolution. Introduces the 6-Dimension Meaning Framework and the Normie Manifesto.',
+      'Translates The Master Work Function into a practical guide for navigating the AI transition. Introduces the 6-Dimension Meaning Framework and the Normie Manifesto.',
     keyConcepts: ['6-Dimension Framework', 'Normie Manifesto', 'Future-Proofing'],
     audience: 'Professionals, Students, Career Changers',
     color: '#0EA5E9',
-    link: 'https://shop.theutilitycompany.co',
+    link: 'https://www.amazon.com/dp/B0G87CRJZG',
+    linkLabel: 'Amazon Kindle',
+    badge: 'Live on Kindle',
   },
   {
     title: 'Neuro-Mimetic Architecture',
@@ -398,11 +647,13 @@ export const PUBLICATIONS: Publication[] = [
     subtitle: 'Culturing the Autonomous Conglomerate',
     series: 'utility-network',
     description:
-      'A radical alternative to corporate hierarchies: organizations modeled after the human brain. Details the Autonomous Conglomerate using neurobiology, graph signal processing, chaos theory, and blockchain.',
+      'An alternative to corporate hierarchies modeled on the human nervous system. Details the Autonomous Conglomerate using neurobiology, graph signal processing, chaos theory, and blockchain.',
     keyConcepts: ['Bio-Inspired Design', 'Dragonfly Paradigm', 'Blockchain Nervous System'],
     audience: 'DAO Architects, Complexity Scientists, Strategists',
     color: '#8B5CF6',
-    link: 'https://shop.theutilitycompany.co',
+    link: 'https://www.amazon.com/dp/B0G87VR35K',
+    linkLabel: 'Amazon Kindle',
+    badge: 'Live on Kindle',
   },
   {
     title: 'Growing Companies Like Brains',
@@ -410,11 +661,13 @@ export const PUBLICATIONS: Publication[] = [
     subtitle: 'The Biological Path to Infinite Scale',
     series: 'utility-network',
     description:
-      'The narrative companion to Neuro-Mimetic Architecture. Uses neurodevelopment as metaphor for corporate growth through childhood, adolescence, and maturity phases.',
+      'The narrative companion to Neuro-Mimetic Architecture. Uses neurodevelopment as a blueprint for scaling organizations through childhood, adolescence, and maturity phases.',
     keyConcepts: ['Tri-Phasic Dynamics', 'Culturing Culture', 'The Infinite Game'],
     audience: 'Founders, CEOs, Venture Capitalists',
     color: '#F59E0B',
-    link: 'https://shop.theutilitycompany.co',
+    link: 'https://www.amazon.com/dp/B0G71WFSHK',
+    linkLabel: 'Amazon Kindle',
+    badge: 'Live on Kindle',
   },
   {
     title: 'Dynamic Phenomenology',
@@ -422,11 +675,13 @@ export const PUBLICATIONS: Publication[] = [
     subtitle: 'A Nine-Order Architecture of Experience',
     series: 'utility-network',
     description:
-      'Maps consciousness using nine orders of temporal derivatives — from position through schizoanalysis. A formal system for understanding the dynamics of being human, integrating phenomenology, physics, and Eastern wisdom.',
+      'Maps experience using nine orders of temporal derivatives — from position through schizoanalysis. A formal system integrating phenomenology, physics, and Eastern contemplative traditions.',
     keyConcepts: ['Nine Orders', 'Attention as Practice', 'Integration with Physics'],
     audience: 'Philosophers, Consciousness Researchers, Systems Thinkers',
     color: '#EC4899',
-    link: 'https://shop.theutilitycompany.co',
+    link: 'https://www.amazon.com/dp/B0G88PCWY5',
+    linkLabel: 'Amazon Kindle',
+    badge: 'Live on Kindle',
   },
   {
     title: 'The Post-Scarcity Manifesto',
@@ -434,23 +689,173 @@ export const PUBLICATIONS: Publication[] = [
     subtitle: 'A Grand Synthesis',
     series: 'utility-network',
     description:
-      'The magnum opus. Weaves together the mathematical rigor of the MWF, institutional architecture of NMA, and phenomenological depth of DP into a unified vision for civilization beyond scarcity.',
+      'Brings together the mathematical apparatus of the Master Work Function, institutional architecture of Neuro-Mimetic Architecture, and phenomenological structure of Dynamic Phenomenology into a synthesis for civilization beyond scarcity.',
     keyConcepts: ['Scarcity Operating System', 'Post-Labor Architecture', 'Transformation Roadmap'],
     audience: 'Policy Makers, Futurists, Systems Architects',
     color: '#EF4444',
-    link: 'https://shop.theutilitycompany.co',
+    link: 'https://www.amazon.com/dp/B0G866SW52',
+    linkLabel: 'Amazon Kindle',
+    badge: 'Live on Kindle',
   },
+  {
+    title: 'Design Principles for Modern Industrial Automation',
+    cover: '/images/covers/industrial-automation.jpg',
+    subtitle: 'The Spectrum of Agency and Optionality in Human–Machine Systems',
+    series: 'utility-network',
+    description:
+      'A five-part engineering treatise on industrial philosophy and human-machine systems architecture. Examines the primacy of operator agency, accountability of autonomous machines, and resilient factory control design.',
+    keyConcepts: ['Industrial Control', 'Operator Agency', 'Autonomous Operations'],
+    audience: 'Control Engineers, Robotics Architects, Operations Leaders',
+    color: '#D97706',
+    link: 'https://shop.theutilitycompany.co',
+    badge: '2026 Treatise',
+  },
+  {
+    title: 'The Theory of Intentionality',
+    cover: '/images/covers/theory-of-intentionality.jpg',
+    subtitle: 'Criticality, Singularity, and the Chimeric Phase',
+    series: 'utility-network',
+    description:
+      'A mathematical, cosmological, and philosophical treatise modeling the universe as an informational substrate evolving toward directed agency through criticality, phase transitions, and Gödelian incompleteness.',
+    keyConcepts: ['Informational Ontology', 'Criticality Attractor', 'Gödelian Engine'],
+    audience: 'Physicists, Philosophers of Mind, Complexity Researchers',
+    color: '#14B8A6',
+    link: 'https://shop.theutilitycompany.co',
+    badge: '2026 Treatise',
+  },
+  {
+    title: 'The Metaphysics of Memory',
+    cover: '/images/covers/metaphysics-of-memory.jpg',
+    subtitle: 'Impression, Retention, and the Dynamism of Being',
+    series: 'utility-network',
+    description:
+      'A five-part treatise across analytical philosophy, natural philosophy, and speculative ontology investigating physical impression, the spectrum of material retention, and how matter records history.',
+    keyConcepts: ['Memory of Objects', 'Spectrum of Retention', 'Speculative Ontology'],
+    audience: 'Philosophers, Systems Theorists, Cognitive Scientists',
+    color: '#CD7F32',
+    link: 'https://shop.theutilitycompany.co',
+    badge: '2026 Treatise',
+  },
+
+  // ── TRADE NON-FICTION ────────────────────────────────────────
+  {
+    title: 'The Art of Synchronization',
+    cover: '/images/covers/art-of-synchronization.jpg',
+    subtitle: 'A Guided Tour of Spontaneous Order, from Pendulums to Minds',
+    series: 'non-fiction',
+    description:
+      'A fifteen-chapter tour of spontaneous order — from Huygens’s coupled pendulum clocks, flashing fireflies, and Kuramoto’s phase transition to continental power grids, chimera states, cortical gamma waves, and quantum time crystals.',
+    keyConcepts: ['Coupled Oscillators', 'Kuramoto Transition', 'Biophysics & Chaos'],
+    audience: 'Science Readers, Mathematicians, Engineers, Curious Generalists',
+    color: '#38BDF8',
+    link: 'https://www.amazon.com/dp/B0HRC25WPX',
+    linkLabel: 'Amazon Kindle',
+    badge: 'Live on Kindle',
+  },
+  {
+    title: 'Karma & AI',
+    cover: '/images/covers/karma-and-ai.jpg',
+    subtitle: 'From Ancient Intention to Agency, Alignment, and Meaning in the Age of Intelligent Machines',
+    series: 'non-fiction',
+    description:
+      'Connects 3,500 years of classical Indian and East Asian philosophy with cybernetics, reinforcement learning, evolutionary game theory, and AI alignment — showing how computer science independently rediscovered the formal dynamics of causal memory and intention.',
+    keyConcepts: ['AI Alignment', 'Credit Assignment', 'Cybernetics & Ethics'],
+    audience: 'AI Engineers, Philosophers, Technologists, Policy Thinkers',
+    color: '#A855F7',
+    link: 'https://www.amazon.com/dp/B0HRCBQ8R4',
+    linkLabel: 'Amazon Kindle',
+    badge: 'Live on Kindle',
+  },
+  {
+    title: 'The History & Future of Value',
+    cover: '/images/covers/history-future-of-value.jpg',
+    subtitle: 'From Clay Ledgers and Marginal Scarcity to Meaning in an Age of Abundant Intelligence',
+    series: 'non-fiction',
+    description:
+      'Traces valuation from microbial energy budgets and dopamine prediction errors through Mesopotamian clay tablets, marginal utility, and Hayekian price signals to Baumol’s cost disease, AI bottlenecks, and Kant’s distinction between price and dignity.',
+    keyConcepts: ['Economic History', 'Thermodynamics of Value', 'AI Bottlenecks'],
+    audience: 'Economists, Founders, Technologists, General Non-Fiction Readers',
+    color: '#F59E0B',
+    link: 'https://shop.theutilitycompany.co',
+    badge: '2026 Release',
+  },
+
+  // ── FICTION & THE BANSI INQUIRIES ────────────────────────────
+  {
+    title: 'The Rickshaw Diaries',
+    cover: '/images/covers/the-rickshaw-diaries.jpg',
+    subtitle: 'A Novel',
+    series: 'fiction',
+    description:
+      'Two Indian-American college friends land in Mumbai, stumble into a loan-collection brawl under a flyover, lose their passports, and wind up fleeing across monsoon India in a yellow auto-rickshaw named Madhuri on the trail of a stolen tenth-century Chola bronze of Shiva.',
+    keyConcepts: ['Literary Crime Comedy', 'Cross-India Road Novel', 'Antiquities Heist'],
+    audience: 'Literary Fiction, Dark Comedy & Crime Thriller Readers',
+    color: '#EAB308',
+    badge: 'Novel',
+  },
+  {
+    title: 'The Uncarved Mountain',
+    cover: '/images/covers/the-uncarved-mountain.jpg',
+    subtitle: 'A Novel of Ellora',
+    series: 'fiction',
+    description:
+      'India, 972 CE. As a warlord marches on the rock-cut cliffs of Ellora, master architect Viśva Somapura and rival Buddhist, Śaiva, and Jain thinkers face a Great Debate that could end all three traditions — while uncovering the acoustic secret hidden for four centuries inside the stone.',
+    keyConcepts: ['Historical Fiction', '10th-Century Deccan', 'Sacred Architecture'],
+    audience: 'Historical Fiction & Philosophical Novel Readers',
+    color: '#EA580C',
+    badge: 'Novel',
+  },
+  {
+    title: 'Latency',
+    cover: '/images/covers/latency.jpg',
+    subtitle: 'A Novel',
+    series: 'fiction',
+    description:
+      'After sixteen elite operators breach a mountain lab in the Caucasus and lay down their rifles alongside their enemies, cortical biophysicist Dr. Aleksander Vanev stands trial in a Faraday-shielded Virginia courtroom. On Day Twenty-One — the exact threshold of cortical percolation — he begins cross-examining the prosecution himself.',
+    keyConcepts: ['Speculative Legal Thriller', 'Cortical Neurobiology', 'Free Will & Agency'],
+    audience: 'Hard Sci-Fi, Legal Thriller & Speculative Fiction Readers',
+    color: '#06B6D4',
+    badge: 'Novel',
+  },
+  {
+    title: 'The Embalming of Baba Bhairav',
+    cover: '/images/covers/baba-bhairav.jpg',
+    subtitle: 'A Novel',
+    series: 'fiction',
+    description:
+      'A former Mumbai mortality actuary living beside Varanasi’s cremation ghats accidentally goes viral after auditing a Cabinet Minister’s cardiac odds over ginger tea served in a 1912 medical cranium. Swept into the Chief Minister’s chair by a freak populist wave, he must shatter his own cult of mandatory non-conformity before it consumes him.',
+    keyConcepts: ['Political Satire', 'Dark Comedy', 'Varanasi'],
+    audience: 'Literary Satire & Political Comedy Readers',
+    color: '#F43F5E',
+    badge: 'Novel',
+  },
+  {
+    title: 'The Ninth Stepwell',
+    cover: '/images/covers/the-ninth-stepwell.jpg',
+    subtitle: 'A Novel · The Bansi Inquiries, Book 1',
+    series: 'fiction',
+    description:
+      'Zalawad, Gujarat, March 1928. When a feared feudal landlord is found murdered ninety feet underground in an ancient stepwell, a barefoot bone-setter and well-listener named Bansi and a dyspeptic Parsi clerk carrying Dante’s Inferno have nine days to clear their village before a colonial blood-fine destroys it. Also written in Gujarati as નવમી વાવ.',
+    keyConcepts: ['Historical Mystery', '1928 Colonial Gujarat', 'The Bansi Inquiries'],
+    audience: 'Historical Mystery & Literary Detective Readers',
+    color: '#0D9488',
+    badge: 'The Bansi Inquiries #1',
+  },
+
+  // ── MEDITATIONS SERIES ───────────────────────────────────────
   {
     title: 'Imperial Topographies',
     cover: '/images/covers/imperial-topographies.jpeg',
     subtitle: "Milton's Paradise Lost and the Architecture of British Dominion",
     series: 'meditations',
     description:
-      "Traces the arc from Milton's vision of obedience, hierarchy, and redemption to its embodiment in the pedagogical systems of the British Raj. Shows how literary form becomes political force.",
+      "Traces the arc from Milton's vision of obedience, hierarchy, and redemption to its embodiment in the pedagogical systems of the British Raj — showing how literary form becomes political force.",
     keyConcepts: ['Topography as Ideology', 'The Arminian Turn', 'Pedagogy and Power'],
     audience: 'Literary Scholars, Historians of Empire, Postcolonial Theorists',
     color: '#D97706',
-    link: 'https://shop.theutilitycompany.co',
+    link: 'https://www.amazon.com/dp/B0G7RTFXPW',
+    linkLabel: 'Amazon Kindle',
+    badge: 'Live on Kindle',
   },
   {
     title: 'American Transcendentalism',
@@ -458,12 +863,81 @@ export const PUBLICATIONS: Publication[] = [
     subtitle: 'A Meditation for the Age of Machines',
     series: 'meditations',
     description:
-      'Emerson, Thoreau, and the Blockchain. A synthesis of Dynamic Phenomenology, symbolic interactionism, and technological realities — exploring how to reclaim agency in an age of algorithmic control.',
+      'Emerson, Thoreau, and modern networks. A synthesis of Dynamic Phenomenology, symbolic interactionism, and technological realities examining how to reclaim agency in an age of algorithmic control.',
     keyConcepts: ['The Neon Cage', 'The Symbolic Order', 'Solarpunk Horizon'],
     audience: 'Philosophers, Technologists, Community Organizers',
     color: '#10B981',
-    link: 'https://shop.theutilitycompany.co',
+    link: 'https://www.amazon.com/dp/B0G8D92XL3',
+    linkLabel: 'Amazon Kindle',
+    badge: 'Live on Kindle',
   },
+
+  // ── EPIC SERIES ──────────────────────────────────────────────
+  {
+    title: 'Atlantis',
+    cover: '/images/covers/atlantis.png',
+    subtitle: 'An Epic in Three Books',
+    series: 'epic',
+    description:
+      "4,700 lines of Miltonic blank verse spanning from before the Big Bang to the transformation of human destiny. Follows the corruption of Aethon, the discovery of Lyra, and the hidden history of humanity's cosmic origin.",
+    keyConcepts: ['Miltonic Blank Verse', 'Numerological Structure', 'Cosmic Scope'],
+    audience: 'Lovers of Epic Poetry, Science Fiction Readers, Milton Enthusiasts',
+    color: '#6366F1',
+    link: 'https://shop.theutilitycompany.co',
+    badge: 'Verse Epic',
+  },
+  {
+    title: 'Contemporanea',
+    cover: '/images/covers/contemporanea.jpg',
+    subtitle: 'A Modern Ramayana',
+    series: 'epic',
+    description:
+      'A seven-book modern verse epic recasting Valmiki’s Ramayana inside an $80-billion American industrial dynasty — following Raymond Ashford, an heir engineered to embody duty, through corporate succession, exile, war, and moral reckoning.',
+    keyConcepts: ['Modern Verse Epic', 'Seven-Book Retelling', 'Dynastic Tragedy'],
+    audience: 'Readers of Literary Epics, Verse Novels & Classical Retellings',
+    color: '#818CF8',
+    badge: '7-Book Verse Epic',
+  },
+
+  // ── CHILDREN'S BOOKS: CHANDRA'S BIG WIDE WORLD ───────────────
+  {
+    title: "Chandra's Adventure in Asia",
+    cover: '/images/covers/chandra-asia.jpg',
+    subtitle: "Chandra's Big Wide World · Book 1",
+    series: 'childrens',
+    description:
+      'A read-aloud watercolor picture book for ages 0–3 following Baby Chandra and her stitched blue elephant Nila across twelve stops in Asia — from marigolds in India and hill trains in Sri Lanka to pandas in China, koi ponds in Japan, and starry domes in Uzbekistan.',
+    keyConcepts: ['Ages 0–3 Read-Aloud', 'Travelogue Watercolors', 'Find-the-Moon Game'],
+    audience: 'Babies, Toddlers, Parents & Grandparents',
+    color: '#FB923C',
+    badge: 'Picture Book #1',
+  },
+  {
+    title: "Chandra's Adventures in Europe",
+    cover: '/images/covers/chandra-europe.jpg',
+    subtitle: "Chandra's Big Wide World · Book 2",
+    series: 'childrens',
+    description:
+      'Book 2 in the read-aloud picture book series following Baby Chandra and Nila from sunrise olive hills in Greece through Venetian canals, Swiss Alps cowbells, Paris croissants, Lisbon trams, Scottish Highland calves, and northern lights in Norway.',
+    keyConcepts: ['Ages 0–3 Read-Aloud', 'Twelve European Stops', 'Bedtime Lullaby Rhythm'],
+    audience: 'Babies, Toddlers, Parents & Grandparents',
+    color: '#38BDF8',
+    badge: 'Picture Book #2',
+  },
+  {
+    title: "Chandra's Adventures in Africa",
+    cover: '/images/covers/chandra-africa.jpg',
+    subtitle: "Chandra's Big Wide World · Book 3",
+    series: 'childrens',
+    description:
+      'Book 3 in the series traveling across twelve stops in Africa — from orange blossoms in Morocco and sails on the Nile to carved drums in Ghana, baby elephants beneath Kilimanjaro, rainbow mist at Victoria Falls, water lilies in Botswana, and penguins at Cape Town.',
+    keyConcepts: ['Ages 0–3 Read-Aloud', 'Twelve African Stops', 'Interactive Sound Words'],
+    audience: 'Babies, Toddlers, Parents & Grandparents',
+    color: '#FBBF24',
+    badge: 'Picture Book #3',
+  },
+
+  // ── CINEMA SERIES ────────────────────────────────────────────
   {
     title: 'Mantri (मंत्री)',
     cover: '/images/covers/mantri.jpeg',
@@ -475,18 +949,7 @@ export const PUBLICATIONS: Publication[] = [
     audience: 'Producers, Directors, Film Students',
     color: '#F97316',
     link: 'https://shop.theutilitycompany.co',
-  },
-  {
-    title: 'Atlantis',
-    cover: '/images/covers/atlantis.png',
-    subtitle: 'An Epic in Three Books',
-    series: 'epic',
-    description:
-      "4,700 lines of Miltonic blank verse spanning from before the Big Bang to the transformation of human destiny. Follows the corruption of Aethon, the discovery of Lyra, and the secret history of humanity's cosmic origin.",
-    keyConcepts: ['Miltonic Blank Verse', 'Numerological Structure', 'Cosmic Scope'],
-    audience: 'Lovers of Epic Poetry, Science Fiction Readers, Milton Enthusiasts',
-    color: '#6366F1',
-    link: 'https://shop.theutilitycompany.co',
+    badge: 'Feature Screenplay',
   },
 ];
 
@@ -501,17 +964,25 @@ export interface AcademicEntry {
   doi?: string;
   authors?: string;
   link?: string;
+  pdfUrl?: string;
+  downloads?: number;
+  highlightMetric?: string;
 }
 
 export const ACADEMIC_ENTRIES: AcademicEntry[] = [
   {
     type: 'publication',
     title: 'The Master Work Function: A Scalar Potential for Hybrid Human–Machine Meaningful Work',
-    venue: 'engrXiv (OSF Preprints)',
-    date: 'April 2025',
-    description: 'A mathematical and theoretical preprint introducing the Master Work Function, a 10-dimensional state space model and scalar potential designed to quantify and optimize meaningful work in human-AI hybrid systems.',
+    venue: 'engrXiv (Engineering Archive)',
+    date: 'April 2025 · Updated Nov 2026',
+    description:
+      'Axiomatic, dynamical, and empirically validated framework deriving a scalar socio-technical potential for meaningful human-AI work, a socio-technical Jarzynski equality, and a minimum-dissipation deployment geodesic — tested across 873 U.S. occupations (124.0M workers in O*NET 30.1, BLS OEWS, and Anthropic Economic Index telemetry) and 10,483 NORC General Social Survey respondents.',
     doi: '10.31224/4530',
-    link: 'https://doi.org/10.31224/4530',
+    authors: 'Patel, K.',
+    link: 'https://engrxiv.org/preprint/view/4530',
+    pdfUrl: 'https://engrxiv.org/preprint/download/4530/14314',
+    downloads: 427,
+    highlightMetric: '427 Downloads on engrXiv',
   },
   {
     type: 'publication',
@@ -918,14 +1389,14 @@ export const DOMAIN_CARDS: DomainCard[] = [
   },
   {
     title: 'Ventures',
-    subtitle: 'BasaltHQ · TUC · Imursi · Requiem Electric',
+    subtitle: 'BasaltHQ Suite · LuminaPMS · TUC · Imursi',
     href: '/ventures',
     icon: '△',
     accent: '#8B5CF6',
   },
   {
     title: 'Publications',
-    subtitle: '8 Books · 1 Screenplay · 1 Epic · Current Biology',
+    subtitle: '24 Books · Screenplay · Current Biology · engrXiv',
     href: '/publications',
     icon: '▢',
     accent: '#F59E0B',
